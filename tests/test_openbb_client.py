@@ -2011,3 +2011,38 @@ def test_symbol_currency_does_not_cache_a_failure(mock_obb):
     mock_obb.equity.price.quote.side_effect = Exception("upstream down")
     assert openbb_client._symbol_currency("FAILCO") is None
     assert "FAILCO" not in openbb_client._symbol_currency_cache
+
+
+# ---------------------------------------------------------------------------
+# §294/§29 — dividend lineage metadata (pfire-docs#300 audit)
+# ---------------------------------------------------------------------------
+
+
+@patch("src.openbb_client._symbol_currency")
+@patch("src.openbb_client.obb")
+def test_get_dividend_history_attaches_currency_without_guessing_type(mock_obb, mock_ccy):
+    """Currency is available from the instrument; type/status are not, so they
+    are left absent rather than invented (audit pfire-docs#300)."""
+    mock_result = MagicMock()
+    mock_result.to_df.return_value = _dividends_df()
+    mock_obb.equity.fundamental.dividends.return_value = mock_result
+    mock_ccy.return_value = "USD"
+
+    result = get_dividend_history("AAPL")
+
+    assert result and all(r.get("currency") == "USD" for r in result)
+    assert all("type" not in r for r in result)
+    assert all("status" not in r for r in result)
+
+
+@patch("src.openbb_client._symbol_currency")
+@patch("src.openbb_client.obb")
+def test_get_dividend_history_omits_currency_when_unknown(mock_obb, mock_ccy):
+    mock_result = MagicMock()
+    mock_result.to_df.return_value = _dividends_df()
+    mock_obb.equity.fundamental.dividends.return_value = mock_result
+    mock_ccy.return_value = None
+
+    result = get_dividend_history("AAPL")
+
+    assert result and all("currency" not in r for r in result)
