@@ -1,0 +1,31 @@
+{
+ "dividend_history": {
+  "kind": "list",
+  "len": 0,
+  "first": null
+ },
+ "profile": {
+  "kind": "dict",
+  "keys": [
+   "symbol",
+   "name",
+   "isin",
+   "stock_exchange",
+   "hq_country",
+   "asset_type",
+   "issuer",
+   "series",
+   "market",
+   "status",
+   "nominal_value",
+   "nominal_currency",
+   "secured",
+   "coupon_type",
+   "current_rate",
+   "maturity_date",
+   "country",
+   "currency"
+  ],
+  "row0": null
+ }
+}

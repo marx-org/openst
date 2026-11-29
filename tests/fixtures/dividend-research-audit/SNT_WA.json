@@ -1,0 +1,36 @@
+{
+ "dividend_history": {
+  "kind": "list",
+  "len": 7,
+  "first": {
+   "date": "2020-03-09",
+   "amount": "0.3600"
+  }
+ },
+ "profile": {
+  "kind": "dict",
+  "keys": [
+   "symbol",
+   "name",
+   "stock_exchange",
+   "long_description",
+   "company_url",
+   "business_phone_no",
+   "hq_address1",
+   "hq_address_city",
+   "hq_address_postal_code",
+   "hq_country",
+   "sector",
+   "industry_category",
+   "issue_type",
+   "currency",
+   "market_cap",
+   "shares_outstanding",
+   "shares_float",
+   "shares_implied_outstanding",
+   "dividend_yield",
+   "beta"
+  ],
+  "row0": null
+ }
+}
