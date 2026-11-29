@@ -356,6 +356,28 @@ def _normalise_dividend_df(df, today: str) -> list[dict]:
     return rows
 
 
+def _attach_dividend_currency(ticker: str, rows: list[dict]) -> None:
+    """Fill per-row currency from the resolved instrument currency.
+
+    The audit (pfire-docs#300) proved dividend rows carry no currency, type,
+    payment_date or status on this tier. Currency is available from the
+    profile/metrics, so it is attached; type/status are left absent rather than
+    guessed. No-op when no currency can be resolved.
+    """
+    if not rows:
+        return
+    currency = None
+    try:
+        currency = _symbol_currency(ticker)
+    except Exception:
+        currency = None
+    if not isinstance(currency, str) or not currency:
+        return
+    for row in rows:
+        if not row.get("currency"):
+            row["currency"] = currency
+
+
 def get_dividend_history(ticker: str) -> list[dict] | None:
     if _pays_dividend.get(ticker) is False:
         return []
@@ -393,6 +415,7 @@ def get_dividend_history(ticker: str) -> list[dict] | None:
                 except Exception:
                     pass
             _remember_pays_dividend(ticker, True)
+            _attach_dividend_currency(ticker, rows)
             return rows
         except Exception as e:
             if _classify(e, provider, ticker) is _Action.STOP:
