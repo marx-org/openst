@@ -1,41 +1,51 @@
 """Savings-bond series importer (D79 19.4) — obligacjeskarbowe.pl -> openst.bond_series.
 
-Data source: ``https://www.obligacjeskarbowe.pl/oferta-obligacji/``
+Data source: ``https://www.obligacjeskarbowe.pl/oferta``
 
 The Ministry of Finance publishes the *currently active* emission of each of the
-eight retail savings-bond series (OTS, ROR, DOR, TOS, COI, ROS, EDO, ROD). Every
-emission offer page carries a ``<ul class="product-details__list">`` of
-``<strong>label</strong> <span>value</span>`` rows (Seria, Oprocentowanie,
-Sprzedaż, Cena sprzedaży, …) plus the redemption-fee schedule in the "Zamiana"
-prose. There is no HTML data-table, so this is a DOM-field scraper (same
-regex-based spirit as :mod:`src.importers.cpi`, not the biznesradar table pattern).
+eight retail savings-bond series (OTS, ROR, DOR, TOS, COI, ROS, EDO, ROD). Each
+series page (``/oferta/{slug}``) carries a two-column product-details table
+(label cell + value cell rows: Seria, Oprocentowanie, Sprzedaż, Cena sprzedaży,
+…) plus the redemption-fee schedule in the "Zamiana" prose. The series pages
+*always* render the currently-active emission, so a run accumulates at most one
+emission per series; new monthly emissions are picked up over time.
 
-Site behaviour (verified 2026-09): the *offer/series* pages (``full``/``incremental``)
-*always* render the currently-active emission — the URL's trailing symbol is cosmetic
-there and every parameter (dates, rate, fee) is the live one. Those modes therefore
-accumulate at most one emission per series per run, and new monthly emissions are
-picked up over time. Archived emissions are different: each one has its own
-``/oferta-obligacji/{slug}/{symbol}/`` page that renders its own historical parameters
-(e.g. ``rod1033`` shows the sold-in-2021 emission, not the current one). The full
-catalogue is enumerable from ``/listy-emisyjne/``, and ``--mode archive`` backfills it
-by parsing every emission code from that selector and fetching each emission page;
-``ON CONFLICT DO NOTHING`` keeps re-runs idempotent.
+**2026-12 site rebuild (openst#37).** Between 2026-12-03 and 2026-12-04 the
+site was rebuilt (Next.js): the old ``/oferta-obligacji/`` aggregate page and
+the per-emission pages ``/oferta-obligacji/{slug}/{symbol}/`` are gone (their
+308 redirects land on 404), the details moved from a
+``<strong class="product-details__list-label">``/``<span …-value">`` list to
+the table above, and the static ``<option>`` catalogue on ``/listy-emisyjne/``
+is now JS-rendered. The importer follows the new structure:
+
+  * the aggregate page is ``/oferta`` and links the eight series pages;
+  * historical emissions are enumerated from the site's own JSON API
+    ``/api/modules/treasury-bond-table-filter-options?archive=false|true``
+    (the same endpoint the JS page calls), which lists every emission per
+    series — but publishes **no** rate/margin/fee data for them (only a link
+    to the emission's list-emisyjny PDF);
+  * per-emission parameters therefore exist only while an emission is active
+    (on its series page). An emission the daily pass misses cannot be fully
+    backfilled any more: ``archive`` mode re-imports the eight active series
+    and reports catalogue emissions missing from ``bond_series`` at WARNING —
+    those need a manual (PDF-based) backfill.
 
 ``rate_rule`` classification (from the "Oprocentowanie" row):
   * ``cpi_12m+margin``  — "… + inflacja" (COI, ROS, EDO, ROD)  -> margin = the "marża X%" add-on
   * ``nbp_ref+margin``  — "… stopa referencyjna NBP + X%" (ROR, DOR) -> margin = the NBP add-on
   * ``fixed``           — a flat annual rate (OTS, TOS)        -> margin = the flat rate
 
-The schema comment lists the first two values; ``nbp_ref+margin`` is a third, honest
-value for the short-term NBP-indexed series. Pricing those needs a reference-rate
-history that is deferred to D83, so the 19.5 engine prices the ``fixed`` and
-``cpi_12m+margin`` series and treats ``nbp_ref+margin`` as "variable, not yet priced".
+Since the rebuild the DOR page no longer publishes its margin ("marży wskazanej
+w Liście emisyjnym" — PDF only), so an emission whose margin cannot be parsed
+is **skipped with a WARNING and listed in the summary's ``unpriced``** rather
+than stored with a guessed zero margin that would misprice it.
 
 Modes (the importer runs as a CronJob reusing the openst image):
-  full        — ``--mode full``         scrape all 8 series offer pages (initial import)
-  incremental — ``--mode incremental``  scrape the current-offer page (~8 active) (daily CronJob)
-  archive     — ``--mode archive``      backfill every emission enumerated on /listy-emisyjne/
-                                        (all modern-series emissions, ~450 pages; monthly CronJob)
+  full        — ``--mode full``         scrape all 8 series pages (initial import)
+  incremental — ``--mode incremental``  discover series pages from /oferta, scrape them (daily CronJob)
+  archive     — ``--mode archive``      re-scrape the 8 active series and diff the site's
+                                        emission catalogue (JSON API) against bond_series,
+                                        reporting gaps at WARNING (monthly CronJob)
 
 Every run logs one INFO line per emission page discovered and per symbol newly
 inserted (duplicates log at DEBUG only), so ``kubectl logs`` on a CronJob pod
@@ -51,7 +61,7 @@ import logging
 import re
 import sys
 import time
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import httpx
@@ -64,15 +74,26 @@ from src import db
 logger = logging.getLogger("openst.bond_series")
 
 BASE = "https://www.obligacjeskarbowe.pl"
-OFFER_URL = f"{BASE}/oferta-obligacji/"
+OFFER_URL = f"{BASE}/oferta"
+# Per-series page path template (the slug is the path segment of /oferta/{slug}).
+SERIES_PATH = "/oferta/{slug}"
+# The JSON API behind the JS /listy-emisyjne page: every emission per series
+# (``?archive=false`` current, ``?archive=true`` historical), no rate data.
+TABLE_FILTER_URL = f"{BASE}/api/modules/treasury-bond-table-filter-options"
 USER_AGENT = "Mozilla/5.0"
 REQUEST_TIMEOUT = 30.0
-SLEEP_BETWEEN = 0.5  # polite pause between per-emission fetches
+SLEEP_BETWEEN = 0.5  # polite pause between per-page fetches
+# An archive-catalogue emission is "recent" (warned per emission) when its issue
+# date falls within this window — a sale window the daily pass could have missed.
+# Older gaps are pre-rebuild catalogue incompleteness: counted, not spammed.
+RECENT_GAP_DAYS = 180
 
-# Offer-page slug per series code (path segment of /oferta-obligacji/{slug}/).
+# Series-page slug per series code (path segment of /oferta/{slug}). The 2026-12
+# rebuild renamed the ROR slug (obligacje-roczne-ror -> obligacje-1-roczne-ror);
+# the rest kept their slugs.
 SERIES_SLUGS = {
     "OTS": "obligacje-3-miesieczne-ots",
-    "ROR": "obligacje-roczne-ror",
+    "ROR": "obligacje-1-roczne-ror",
     "DOR": "obligacje-2-letnie-dor",
     "TOS": "obligacje-3-letnie-tos",
     "COI": "obligacje-4-letnie-coi",
@@ -95,7 +116,7 @@ TERM_MONTHS = {
 
 # Redemption fee `b` (PLN per bond) per series, used as a fallback when the page's
 # fee prose is absent (e.g. OTS has no fee). Values reflect the current published
-# schedule as of 2026-09.
+# schedule as of 2026-12.
 FEE_DEFAULT = {
     "OTS": Decimal("0"),
     "ROR": Decimal("0.50"),
@@ -107,32 +128,16 @@ FEE_DEFAULT = {
     "ROD": Decimal("3.00"),
 }
 
-# One <li> row of the product-details list: a label <strong> and a value <span>.
-_DETAIL_ROW_RE = re.compile(
-    r'<strong class="product-details__list-label">(.*?)</strong>\s*'
-    r'<span class="product-details__list-value">(.*?)</span>',
-    flags=re.S,
-)
+# Series-page links on the aggregate page, e.g.
+#   href="https://www.obligacjeskarbowe.pl/oferta/obligacje-10-letnie-edo"
+_OFFER_SERIES_RE = re.compile(r'href="(?:https?://www\.obligacjeskarbowe\.pl)?(/oferta/[a-z0-9\-]+)"')
 
-# Offer-page links to per-emission pages, e.g.
-#   href="/oferta-obligacji/obligacje-10-letnie-edo/edo0936/"
-_OFFER_HREF_RE = re.compile(r'href="(/oferta-obligacji/([a-z0-9\-]+)/([a-z0-9]+)/)"')
+# The <title> carries the product name with a site suffix, e.g.
+#   "Obligacje 10-letnie EDO - Obligacje skarbowe"
+_TITLE_SUFFIX_RE = re.compile(r"\s*-\s*Obligacje skarbowe\s*$", re.I)
 
-_H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", flags=re.S)
 _SYMBOL_RE = re.compile(r"\b([A-Za-z]{3}\d{4})\b")
 _PL_DATE_RE = re.compile(r"(\d{2})\.(\d{2})\.(\d{4})")
-
-# One `<option … value="/listy-emisyjne/?id={code},{series}" data-id="{series}">{SYMBOL}</option>`
-# row of the /listy-emisyjne/ emission selector. The option's display text is the
-# authoritative symbol (what gets stored in bond_series), while the ``value``
-# ``id=`` is the raw URL code the emission page is served under — the site ships
-# typos there (e.g. id=edo07829 for the EDO0829 emission), so the archive fetches
-# each emission by its raw id while keeping the display symbol in the row.
-_ARCHIVE_ROW_RE = re.compile(
-    r'<option\b[^>]*?\bvalue="/listy-emisyjne/\?id=([a-z0-9]+),[a-z]{3}"'
-    r'[^>]*?\bdata-id="([a-z]{3})"[^>]*>\s*([A-Z]{3}\d{4})\s*</option>',
-    flags=re.S,
-)
 
 
 class BondFetchError(RuntimeError):
@@ -144,12 +149,9 @@ class BondFetchError(RuntimeError):
 # ---------------------------------------------------------------------------
 
 
-def _strip_tags(fragment: str) -> str:
-    """Drop tags / entities-ish whitespace from an HTML fragment and normalise it."""
-    fragment = re.sub(r"<[^>]+>", " ", fragment)
-    fragment = fragment.replace("\xa0", " ")
-    fragment = fragment.replace(" ", " ")
-    return re.sub(r"\s+", " ", fragment).strip()
+def _norm(fragment: str) -> str:
+    """Normalise whitespace (incl. ``&nbsp;``) in an HTML text fragment."""
+    return re.sub(r"\s+", " ", fragment.replace("\xa0", " ")).strip()
 
 
 def _dec(value: str) -> Decimal:
@@ -166,9 +168,7 @@ def _page_text(html: str) -> str:
     soup = BeautifulSoup(html, "html.parser")
     for node in soup(["script", "style"]):
         node.decompose()
-    text = soup.get_text(" ")
-    text = text.replace("\xa0", " ").replace(" ", " ")
-    return re.sub(r"[ \t]+", " ", text)
+    return _norm(soup.get_text(" "))
 
 
 def _parse_pl_date(fragment: str) -> date | None:
@@ -195,17 +195,35 @@ def add_months(value: date, months: int) -> date:
 
 
 def parse_detail_list(html: str) -> dict[str, str]:
-    """Extract the ``product-details__list`` rows into a ``{label: value}`` map.
+    """Extract the product-details table rows into a ``{label: value}`` map.
 
-    Labels are lower-cased, de-colonised and stripped; values have their tags and
-    trailing helper links ("Zobacz list emisyjny", "Zobacz tabelę odsetkową")
-    stripped out by :func:`_strip_tags` (tags removed, text kept and normalised).
+    Since the 2026-12 rebuild the details are a two-column table: the label cell
+    holds a plain ``<p>`` (sometimes wrapped in a
+    ``span.product-details__list-label``) and the value cell is the next ``<td>``.
+    Parsing is scoped to the table that carries the "Seria" row so unrelated
+    tables elsewhere on the page (RRSO boilerplate, interest tables) cannot
+    shadow the product rows. Labels are lower-cased and de-colonised; values are
+    whitespace-normalised (trailing helper links like "Zobacz list emisyjny" keep
+    their text, as before — callers extract what they need from it). The first
+    occurrence of a label wins.
     """
+    soup = BeautifulSoup(html, "html.parser")
+    table = None
+    for tr in soup.find_all("tr"):
+        tds = tr.find_all("td", recursive=False)
+        if len(tds) >= 2 and _norm(tds[0].get_text(" ")).rstrip(":").strip().lower().startswith("seria"):
+            table = tr.find_parent("table")
+            break
+    if table is None:
+        return {}
     items: dict[str, str] = {}
-    for label, value in _DETAIL_ROW_RE.findall(html):
-        key = _strip_tags(label).rstrip(":").strip().lower()
-        if key:
-            items[key] = _strip_tags(value)
+    for tr in table.find_all("tr"):
+        tds = tr.find_all("td", recursive=False)
+        if len(tds) < 2:
+            continue  # section-header rows carry a single colspan cell
+        key = _norm(tds[0].get_text(" ")).rstrip(":").strip().lower()
+        if key and key not in items:
+            items[key] = _norm(tds[1].get_text(" "))
     return items
 
 
@@ -227,25 +245,33 @@ def _classify_rate(rate_text: str) -> str:
     return "fixed"
 
 
-def _extract_margin(rate_text: str, rate_rule: str) -> Decimal:
+def _extract_margin(rate_text: str, rate_rule: str) -> Decimal | None:
     """Pull the rate/margin percentage out of the "Oprocentowanie" prose.
 
     * cpi-linked  -> the "marża X%" add-on (the ongoing margin over inflation)
     * NBP-indexed -> the "NBP + X%" add-on
     * fixed       -> the flat "X%" annual rate (first percentage in the prose)
+
+    Returns ``None`` when the prose carries no parseable margin — since the
+    2026-12 rebuild some series (DOR) publish the margin only in the emission's
+    list-emisyjny PDF. Falling back to the first percentage here would store the
+    *introductory* rate as the ongoing margin and misprice the bond, so the
+    caller skips the emission instead (see :func:`parse_emission`).
     """
     if rate_rule == "cpi_12m+margin":
         match = re.search(r"marż[aę]\s+([\d,]+)\s*%", rate_text, flags=re.I)
         if match:
             return _dec(match.group(1))
-    elif rate_rule == "nbp_ref+margin":
+        return None
+    if rate_rule == "nbp_ref+margin":
         match = re.search(r"nbp\s*\+?\s*([\d,]+)\s*%", rate_text, flags=re.I)
         if match:
             return _dec(match.group(1))
+        return None
     match = re.search(r"([\d,]+)\s*%", rate_text)
     if match:
         return _dec(match.group(1))
-    return Decimal("0")
+    return None
 
 
 def _extract_fee(page_text: str, series_code: str) -> Decimal:
@@ -258,10 +284,12 @@ def _extract_fee(page_text: str, series_code: str) -> Decimal:
 
 
 def parse_emission(html: str) -> dict | None:
-    """Parse one emission offer page into a ``bond_series`` row dict.
+    """Parse one series page into a ``bond_series`` row dict.
 
-    Returns ``None`` when the page has no usable "Seria" row (e.g. a series page
-    with no currently-active emission) so callers can skip it gracefully.
+    Returns ``None`` when the page has no usable "Seria" row or sale dates (e.g.
+    a page without a currently-active emission) so callers can skip it
+    gracefully. ``margin`` is ``None`` when the page does not publish the
+    ongoing margin — callers must not store such a row (see :func:`_extract_margin`).
     """
     items = parse_detail_list(html)
     seria = _row(items, "seria")
@@ -274,8 +302,10 @@ def parse_emission(html: str) -> dict | None:
     symbol = symbol_match.group(1).upper()
     series_code = symbol[:3]
 
-    h1 = _H1_RE.search(html)
-    name = _strip_tags(h1.group(1)) if h1 else f"Obligacje {series_code}"
+    title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.S | re.I)
+    name = _TITLE_SUFFIX_RE.sub("", _norm(title_match.group(1))).strip() if title_match else ""
+    if not name:
+        name = f"Obligacje {series_code}"
 
     issue_date = _parse_pl_date(_row(items, "sprzeda") or "")
     if issue_date is None:
@@ -305,33 +335,57 @@ def parse_emission(html: str) -> dict | None:
 # ---------------------------------------------------------------------------
 
 
-def parse_offer_emissions(html: str) -> list[str]:
-    """Per-emission path URLs (``/oferta-obligacji/{slug}/{symbol}/``) listed on
-    the current-offer page, de-duplicated and in page order."""
+def parse_offer_series(html: str) -> list[str]:
+    """Series page paths (``/oferta/{slug}``) listed on the current-offer page,
+    de-duplicated and in page order."""
     seen: set[str] = set()
     urls: list[str] = []
-    for path, _slug, _symbol in _OFFER_HREF_RE.findall(html):
+    for path in _OFFER_SERIES_RE.findall(html):
         if path not in seen:
             seen.add(path)
             urls.append(path)
     return urls
 
 
-def parse_archive_codes(html: str) -> list[tuple[str, str, str]]:
-    """Emission ``(series_code, symbol, url_id)`` triples from the ``/listy-emisyjne/`` selector.
+# ---------------------------------------------------------------------------
+# archive catalogue (JSON API behind the JS /listy-emisyjne page)
+# ---------------------------------------------------------------------------
 
-    The selector enumerates the full catalogue — past and active emissions across
-    all series — as ``<option data-id="{series}" value="?id={url_id}">{SYMBOL}</option>``
-    rows. The ``symbol`` is always read from the display text, which is the
-    authoritative emission code; ``url_id`` is the raw ``id=`` code the emission
-    page is served under, which the site has shipped with typos for archived EDO
-    emissions (``id=edo07829`` renders ``EDO0829``) — so the archive fetches pages
-    by ``url_id`` but stores the display ``symbol``.
+
+def parse_archive_catalogue(payload: list) -> list[tuple[str, str, str, date | None]]:
+    """Emission ``(series_code, symbol, url_id, issue_date)`` rows from the
+    treasury-bond table filter-options API payload.
+
+    Each entry is ``{"id", "name", "category", "tables": [{"id", "label"}, …]}``;
+    only the eight modern series are kept (the API also carries legacy
+    POS/DOS/TOZ/KOS codes, which have no term map and are out of scope). The
+    symbol is read from the entry ``name`` (authoritative display code, possibly
+    suffixed with e.g. " - OSTATNI RAZ W OFERCIE"); ``id`` is the raw lowercase
+    URL id. The issue date is the start of the first interest-period table label
+    (``"2026-12-01 -> 2027-12-01"``), which for a modern emission is its issue
+    date; ``None`` when no label carries a parseable date.
     """
-    return [
-        (series.upper(), symbol, url_id)
-        for url_id, series, symbol in _ARCHIVE_ROW_RE.findall(html)
-    ]
+    iso_date_re = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
+    rows: list[tuple[str, str, str, date | None]] = []
+    for entry in payload:
+        if not isinstance(entry, dict):
+            continue
+        series = str(entry.get("category", "")).upper()
+        if series not in SERIES_SLUGS:
+            continue
+        match = _SYMBOL_RE.search(str(entry.get("name", "")))
+        if not match:
+            continue
+        issue_date = None
+        tables = entry.get("tables") or []
+        if tables and isinstance(tables[0], dict):
+            label = str(tables[0].get("label", ""))
+            date_match = iso_date_re.search(label)
+            if date_match:
+                year, month, day = (int(date_match.group(i)) for i in (1, 2, 3))
+                issue_date = date(year, month, day)
+        rows.append((series, match.group(1).upper(), str(entry.get("id", "")), issue_date))
+    return rows
 
 
 # ---------------------------------------------------------------------------
@@ -340,11 +394,7 @@ def parse_archive_codes(html: str) -> list[tuple[str, str, str]]:
 
 
 def fetch_page(path_or_url: str) -> str:
-    """GET a page (following redirects); raise :class:`BondFetchError` on a non-200.
-
-    The site 302-redirects some paths (e.g. the bare ``/oferta-obligacji/`` and
-    per-series slugs), so redirects are followed and the final status is checked.
-    """
+    """GET a page (following redirects); raise :class:`BondFetchError` on a non-200."""
     url = path_or_url if path_or_url.startswith("http") else BASE + path_or_url
     response = httpx.get(
         url,
@@ -355,6 +405,21 @@ def fetch_page(path_or_url: str) -> str:
     if response.status_code != 200:
         raise BondFetchError(f"{url} -> HTTP {response.status_code}")
     return response.text
+
+
+def fetch_json(path_or_url: str, params: dict | None = None):
+    """GET a JSON endpoint (following redirects); raise :class:`BondFetchError` on a non-200."""
+    url = path_or_url if path_or_url.startswith("http") else BASE + path_or_url
+    response = httpx.get(
+        url,
+        headers={"User-Agent": USER_AGENT},
+        params=params,
+        timeout=REQUEST_TIMEOUT,
+        follow_redirects=True,
+    )
+    if response.status_code != 200:
+        raise BondFetchError(f"{url} -> HTTP {response.status_code}")
+    return response.json()
 
 
 def _sleep() -> None:
@@ -378,42 +443,20 @@ def configure_logging(level: int = logging.INFO) -> None:
     logging.getLogger("openst").setLevel(level)
 
 
-def run(mode: str) -> dict:
-    """Fetch (and, with a DB, insert) emissions for a mode; returns a summary dict."""
-    started = time.monotonic()
-    logger.info("bond_series: starting mode=%s", mode)
-    if mode == "full":
-        # Authoritative pass: one page per series (all eight), robust even if a
-        # series drops off the aggregated offer page.
-        paths = [f"/oferta-obligacji/{slug}/" for slug in SERIES_SLUGS.values()]
-    elif mode == "incremental":
-        offer_html = fetch_page(OFFER_URL)
-        paths = parse_offer_emissions(offer_html)
-        logger.info("bond_series: %s lists %d active emission page(s)", OFFER_URL, len(paths))
-    elif mode == "archive":
-        # Backfill: enumerate every emission code on /listy-emisyjne/, then parse
-        # each emission's own historical page. The modern 8 series only — the
-        # selector also carries the legacy POS/DOS/TOZ/KOS codes, which have no
-        # term map and are out of scope. Pages are fetched at each emission's raw
-        # url_id (the site ships typos there, e.g. EDO0829 lives at id=edo07829);
-        # the display-text symbol — same value for the well-formed ids — is stored.
-        archive_html = fetch_page("/listy-emisyjne/")
-        rows = parse_archive_codes(archive_html)
-        codes = [row for row in rows if row[0] in SERIES_SLUGS]
-        logger.info(
-            "bond_series: /listy-emisyjne/ enumerates %d modern-series emission(s) "
-            "(%d rows total, the rest legacy series)",
-            len(codes),
-            len(rows),
-        )
-        paths = [
-            f"/oferta-obligacji/{SERIES_SLUGS[series]}/{url_id}/"
-            for series, _symbol, url_id in codes
-        ]
-    else:
-        raise ValueError(f"unknown mode: {mode}")
+# ---------------------------------------------------------------------------
+# run
+# ---------------------------------------------------------------------------
 
+
+def _scrape_series_pages(paths: list[str]) -> tuple[list[dict], list[str]]:
+    """Fetch each series page and parse its active emission.
+
+    Returns ``(emissions, unpriced)`` — emissions with a parseable margin, and
+    the symbols whose pages do not publish one (skipped: a guessed zero margin
+    would misprice the bond).
+    """
     emissions: list[dict] = []
+    unpriced: list[str] = []
     for i, path in enumerate(paths):
         if i:
             _sleep()
@@ -421,6 +464,14 @@ def run(mode: str) -> dict:
         emission = parse_emission(page)
         if emission is None:
             logger.warning("bond_series: no emission rows on %s — skipped", path)
+            continue
+        if emission["margin"] is None:
+            logger.warning(
+                "bond_series: %s margin not published on %s (list emisyjny PDF only) — skipped",
+                emission["symbol"],
+                path,
+            )
+            unpriced.append(emission["symbol"])
             continue
         emissions.append(emission)
         logger.info(
@@ -432,11 +483,58 @@ def run(mode: str) -> dict:
             emission["margin"],
             emission["fee_b"],
         )
+    return emissions, unpriced
+
+
+def _archive_catalogue() -> list[tuple[str, str, str, date | None]]:
+    """Every modern-series emission from the table filter-options API (current + archive)."""
+    rows: list[tuple[str, str, str, date | None]] = []
+    for archive in ("false", "true"):
+        _sleep()
+        payload = fetch_json(TABLE_FILTER_URL, params={"archive": archive})
+        rows.extend(parse_archive_catalogue(payload))
+    seen: set[str] = set()
+    unique: list[tuple[str, str, str, date | None]] = []
+    for row in rows:
+        if row[1] not in seen:
+            seen.add(row[1])
+            unique.append(row)
+    return unique
+
+
+def _db_symbols(conn) -> set[str]:
+    with conn.cursor() as cur:
+        cur.execute("SELECT symbol FROM openst.bond_series")
+        return {row[0] for row in cur.fetchall()}
+
+
+def run(mode: str) -> dict:
+    """Fetch (and, with a DB, insert) emissions for a mode; returns a summary dict."""
+    started = time.monotonic()
+    logger.info("bond_series: starting mode=%s", mode)
+
+    if mode == "archive":
+        return _run_archive(started)
+
+    if mode == "full":
+        # Authoritative pass: one page per series (all eight), robust even if a
+        # series drops off the aggregated offer page.
+        paths = [SERIES_PATH.format(slug=slug) for slug in SERIES_SLUGS.values()]
+    elif mode == "incremental":
+        offer_html = fetch_page(OFFER_URL)
+        paths = parse_offer_series(offer_html)
+        logger.info("bond_series: %s lists %d series page(s)", OFFER_URL, len(paths))
+    else:
+        raise ValueError(f"unknown mode: {mode}")
+
+    emissions, unpriced = _scrape_series_pages(paths)
 
     summary: dict = {"mode": mode, "fetched": len(paths), "emissions": len(emissions)}
     symbols = [e["symbol"] for e in emissions]
     if any(symbols):
         summary["symbols"] = symbols
+    if unpriced:
+        summary["unpriced"] = unpriced
 
     if db.database_url():
         conn = db.get_conn()
@@ -453,6 +551,85 @@ def run(mode: str) -> dict:
         summary["fetched"],
         summary["emissions"],
         summary.get("inserted", "n/a"),
+        time.monotonic() - started,
+    )
+    return summary
+
+
+def _run_archive(started: float) -> dict:
+    """Monthly pass: re-import the eight active series, then diff the site's
+    emission catalogue (JSON API) against ``bond_series``.
+
+    Since the 2026-12 rebuild the catalogue API publishes no parameters for
+    historical emissions, so catalogue rows missing from the table are reported
+    at WARNING (manual PDF backfill) instead of being inserted with guessed
+    values.
+    """
+    catalogue = _archive_catalogue()
+    logger.info(
+        "bond_series: table filter-options API enumerates %d modern-series emission(s)",
+        len(catalogue),
+    )
+    paths = [SERIES_PATH.format(slug=slug) for slug in SERIES_SLUGS.values()]
+    emissions, unpriced = _scrape_series_pages(paths)
+
+    summary: dict = {
+        "mode": "archive",
+        "catalogue": len(catalogue),
+        "fetched": len(paths),
+        "emissions": len(emissions),
+    }
+    symbols = [e["symbol"] for e in emissions]
+    if any(symbols):
+        summary["symbols"] = symbols
+    if unpriced:
+        summary["unpriced"] = unpriced
+
+    catalogue_dates = {symbol: issue for _series, symbol, _url_id, issue in catalogue}
+    if db.database_url():
+        conn = db.get_conn()
+        try:
+            summary["inserted"] = upsert_bonds(conn, emissions)
+            known = _db_symbols(conn) | set(symbols)
+        finally:
+            conn.close()
+    else:
+        logger.info("bond_series: DATABASE_URL not set — dry run, nothing written")
+        known = set(symbols)
+
+    # Gap reporting, recency-aware: the new catalogue API enumerates ~730 emissions
+    # while bond_series holds the ~470 the old site ever listed, so the diff is
+    # dominated by one-off pre-rebuild catalogue gaps. Those are counted once in the
+    # summary; only emissions whose sale window could plausibly have been missed by
+    # the daily pass (issued within the last RECENT_GAP_DAYS) warn per emission.
+    missing = sorted(set(catalogue_dates) - known)
+    cutoff = date.today() - timedelta(days=RECENT_GAP_DAYS)
+    missing_recent = sorted(s for s in missing if (catalogue_dates.get(s) or date.min) >= cutoff)
+    summary["missing"] = missing
+    if missing_recent:
+        summary["missing_recent"] = missing_recent
+        for symbol in missing_recent:
+            logger.warning(
+                "bond_series: catalogue emission %s (issued %s) not in bond_series — the site "
+                "no longer publishes its parameters (list emisyjny PDF only); backfill manually",
+                symbol,
+                catalogue_dates.get(symbol),
+            )
+    historical_gaps = len(missing) - len(missing_recent)
+    if historical_gaps:
+        logger.info(
+            "bond_series: %d historical catalogue emission(s) not in bond_series "
+            "(pre-rebuild catalogue gaps) — listed in the summary",
+            historical_gaps,
+        )
+
+    logger.info(
+        "bond_series: done mode=archive catalogue=%d fetched=%d parsed=%d inserted=%s missing=%d in %.1fs",
+        summary["catalogue"],
+        summary["fetched"],
+        summary["emissions"],
+        summary.get("inserted", "n/a"),
+        len(missing),
         time.monotonic() - started,
     )
     return summary
@@ -520,9 +697,9 @@ def main(argv: list[str] | None = None) -> int:
         choices=["full", "incremental", "archive"],
         default="incremental",
         help=(
-            "full = all 8 series offer pages (initial import); "
-            "incremental = current-offer page only (default, daily CronJob); "
-            "archive = backfill every emission on /listy-emisyjne/ (monthly CronJob)"
+            "full = all 8 series pages (initial import); "
+            "incremental = series pages discovered from /oferta (default, daily CronJob); "
+            "archive = re-import active series + diff the emission catalogue API (monthly CronJob)"
         ),
     )
     args = parser.parse_args(argv)

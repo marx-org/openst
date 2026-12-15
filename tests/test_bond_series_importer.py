@@ -1,16 +1,20 @@
-"""Bond-series importer unit tests (D79 19.4).
+"""Bond-series importer unit tests (D79 19.4 — reworked for the 2026-12 site rebuild, openst#37).
 
-The obligacjeskarbowe.pl emission offer pages carry a
-``<ul class="product-details__list">`` of label/value rows plus a redemption-fee
-schedule in prose — there is no HTML data-table. Tests run against the captured
-per-series fixtures (``fixtures/obligacjeskarbowe/*.html``) and the current-offer
-fixture, plus synthetic snippets for the parsing edge cases. The live site always
-renders the *currently-active* emission per series, so each fixture is one emission.
+The obligacjeskarbowe.pl series pages (``/oferta/{slug}``) carry a two-column
+product-details table (label cell + value cell rows) plus a redemption-fee
+schedule in prose. Tests run against the captured per-series fixtures
+(``fixtures/obligacjeskarbowe/*.html``, December 2026 emissions), the captured
+``/oferta`` aggregate page, and the captured table filter-options API payloads
+(``fixtures/obligacjeskarbowe/table_filter_options_*.json``), plus synthetic
+snippets for the parsing edge cases. The live site always renders the
+*currently-active* emission per series, so each fixture is one emission.
 """
 
+import json
 import logging
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
+from pathlib import Path
 
 import httpx
 import pytest
@@ -23,11 +27,16 @@ needs_pg = pytest.mark.skipif(
     reason="DATABASE_URL not set (run via docker compose --profile test)",
 )
 
+FIXTURE_DIR = Path(__file__).parent / "fixtures" / "obligacjeskarbowe"
+_SERIES_BY_SLUG = {slug: code for code, slug in b.SERIES_SLUGS.items()}
+
 
 def _fixture(name: str) -> str:
-    from pathlib import Path
+    return (FIXTURE_DIR / name).read_text(encoding="utf-8")
 
-    return (Path(__file__).parent / "fixtures" / "obligacjeskarbowe" / name).read_text(encoding="utf-8")
+
+def _fixture_json(name: str):
+    return json.loads((FIXTURE_DIR / name).read_text(encoding="utf-8"))
 
 
 # ---------------------------------------------------------------------------
@@ -60,7 +69,7 @@ def test_add_months_zero():
 
 
 def test_parse_pl_date():
-    assert b._parse_pl_date("01.09.2026 - 30.09.2026") == date(2026, 9, 1)
+    assert b._parse_pl_date("01.12.2026 - 31.12.2026") == date(2026, 12, 1)
     assert b._parse_pl_date("no date here") is None
 
 
@@ -79,8 +88,23 @@ def test_classify_rate():
 
 def test_extract_margin_per_rule():
     assert b._extract_margin("5,35% …, marża 2,00% + inflacja", "cpi_12m+margin") == Decimal("2.00")
-    assert b._extract_margin("4,15% …, NBP+0,15%", "nbp_ref+margin") == Decimal("0.15")
+    assert b._extract_margin("4,00% …, stopa referencyjna NBP+0,00%", "nbp_ref+margin") == Decimal("0.00")
     assert b._extract_margin("4,40%, stałe przez cały okres", "fixed") == Decimal("4.40")
+
+
+def test_extract_margin_none_when_not_published():
+    # Since the 2026-12 rebuild the DOR page points at the list emisyjny PDF
+    # instead of publishing the margin. A guessed fallback (e.g. the introductory
+    # rate) would misprice the bond, so the prose-without-margin must yield None.
+    dor = (
+        "4,15% Oprocentowanie w skali roku, w pierwszym, miesięcznym okresie "
+        "odsetkowym. Oprocentowanie zmienne ? W kolejnych okresach odsetkowych "
+        "wyznaczane na podstawie stopy referencyjnej NBP i marży wskazanej w "
+        "Liście emisyjnym."
+    )
+    assert b._extract_margin(dor, "nbp_ref+margin") is None
+    assert b._extract_margin("5,35% w pierwszym okresie", "cpi_12m+margin") is None
+    assert b._extract_margin("brak danych", "fixed") is None
 
 
 def test_extract_fee_last_occurrence_and_fallback():
@@ -93,43 +117,74 @@ def test_extract_fee_last_occurrence_and_fallback():
 
 
 # ---------------------------------------------------------------------------
-# parse_detail_list
+# parse_detail_list — the rebuilt two-column table
 # ---------------------------------------------------------------------------
 
 
 def test_parse_detail_list_rows():
     html = (
-        '<ul class="product-details__list">'
-        '<li><strong class="product-details__list-label">Seria:</strong>'
-        '<span class="product-details__list-value"> EDO0936 <a>list</a> </span></li>'
-        '<li><strong class="product-details__list-label">Sprzedaż:</strong>'
-        '<span class="product-details__list-value">01.09.2026 - 30.09.2026</span></li>'
-        "</ul>"
+        "<table><tbody>"
+        '<tr><td colspan="2"><p><strong> Co warto wiedzieć?</strong></p></td></tr>'
+        '<tr><td> <p style="text-align:left"> Seria</p> </td>'
+        '<td> EDO1236<br/> <a href="/listy-emisyjne?id=edo1236">Zobacz list emisyjny</a></td></tr>'
+        '<tr><td> <p style="text-align:left"> Oprocentowanie</p> </td>'
+        "<td> 5,35% … marża 2,00% + inflacja</td></tr>"
+        '<tr><td> <p><span class="product-details__list-label">&nbsp;Sprzedaż:</span></p> </td>'
+        "<td>&nbsp;01.12.2026 - 31.12.2026</td></tr>"
+        "</tbody></table>"
     )
     items = b.parse_detail_list(html)
-    assert items["seria"].startswith("EDO0936")
-    assert items["sprzedaż"] == "01.09.2026 - 30.09.2026"
+    assert items["seria"].startswith("EDO1236")
+    assert items["oprocentowanie"] == "5,35% … marża 2,00% + inflacja"
+    assert items["sprzedaż"] == "01.12.2026 - 31.12.2026"
+
+
+def test_parse_detail_list_scoped_to_the_product_table():
+    # Unrelated tables elsewhere on the page (RRSO boilerplate, interest tables)
+    # must not contribute rows: parsing is anchored on the table that carries
+    # the "Seria" row (each real page has exactly one such table).
+    html = (
+        "<table><tr><td>Oprocentowanie</td><td>9,99% decoy</td></tr>"
+        "<tr><td>Sprzedaż</td><td>01.01.1999 - 01.01.2000 decoy</td></tr></table>"
+        "<table><tbody>"
+        "<tr><td><p>Seria</p></td><td>EDO1236</td></tr>"
+        "<tr><td><p>Sprzedaż</p></td><td>01.12.2026 - 31.12.2026</td></tr>"
+        "</tbody></table>"
+    )
+    items = b.parse_detail_list(html)
+    assert items["seria"] == "EDO1236"
+    assert items["sprzedaż"] == "01.12.2026 - 31.12.2026"
+    assert "oprocentowanie" not in items
 
 
 def test_parse_detail_list_empty_for_unrelated_html():
     assert b.parse_detail_list("<html><body><p>nothing</p></body></html>") == {}
 
 
+def test_parse_detail_list_fixture_edo():
+    items = b.parse_detail_list(_fixture("edo.html"))
+    assert items["seria"].startswith("EDO1236")
+    assert items["sprzedaż"] == "01.12.2026 - 31.12.2026"
+    assert "marża 2,00%" in items["oprocentowanie"]
+
+
 # ---------------------------------------------------------------------------
-# parse_emission — captured fixtures (all eight series, three rate rules)
+# parse_emission — captured fixtures (all eight series, December 2026 emissions)
 # ---------------------------------------------------------------------------
 
 
 _EXPECTED = {
     # fixture: (symbol, series, rate_rule, margin, fee_b, issue, maturity, months)
-    "edo":  ("EDO0936", "EDO", "cpi_12m+margin", Decimal("2.00"), Decimal("3.00"), date(2026, 9, 1), date(2036, 9, 1), 120),
-    "ots":  ("OTS1226", "OTS", "fixed",           Decimal("2.00"), Decimal("0"),    date(2026, 9, 1), date(2026, 12, 1), 3),
-    "ror":  ("ROR0927", "ROR", "nbp_ref+margin",  Decimal("0.00"), Decimal("0.50"), date(2026, 9, 1), date(2027, 9, 1), 12),
-    "coi":  ("COI0930", "COI", "cpi_12m+margin",  Decimal("1.50"), Decimal("2.00"), date(2026, 9, 1), date(2030, 9, 1), 48),
-    "dor":  ("DOR0928", "DOR", "nbp_ref+margin",  Decimal("0.15"), Decimal("0.70"), date(2026, 9, 1), date(2028, 9, 1), 24),
-    "tos":  ("TOS0929", "TOS", "fixed",           Decimal("4.40"), Decimal("1.00"), date(2026, 9, 1), date(2029, 9, 1), 36),
-    "ros":  ("ROS0932", "ROS", "cpi_12m+margin",  Decimal("2.00"), Decimal("2.00"), date(2026, 9, 1), date(2032, 9, 1), 72),
-    "rod":  ("ROD0938", "ROD", "cpi_12m+margin",  Decimal("2.50"), Decimal("3.00"), date(2026, 9, 1), date(2038, 9, 1), 144),
+    "ots":  ("OTS0327", "OTS", "fixed",           Decimal("2.00"), Decimal("0"),    date(2026, 12, 1), date(2027, 3, 1), 3),
+    "ror":  ("ROR1227", "ROR", "nbp_ref+margin",  Decimal("0.00"), Decimal("0.50"), date(2026, 12, 1), date(2027, 12, 1), 12),
+    # DOR stopped publishing its margin on the page in the 2026-12 rebuild —
+    # the row parses but carries margin=None so the caller skips it.
+    "dor":  ("DOR1228", "DOR", "nbp_ref+margin",  None,            Decimal("0.70"), date(2026, 12, 1), date(2028, 12, 1), 24),
+    "tos":  ("TOS1229", "TOS", "fixed",           Decimal("4.40"), Decimal("1.00"), date(2026, 12, 1), date(2029, 12, 1), 36),
+    "coi":  ("COI1230", "COI", "cpi_12m+margin",  Decimal("1.50"), Decimal("2.00"), date(2026, 12, 1), date(2030, 12, 1), 48),
+    "ros":  ("ROS1232", "ROS", "cpi_12m+margin",  Decimal("2.00"), Decimal("2.00"), date(2026, 12, 1), date(2032, 12, 1), 72),
+    "edo":  ("EDO1236", "EDO", "cpi_12m+margin",  Decimal("2.00"), Decimal("3.00"), date(2026, 12, 1), date(2036, 12, 1), 120),
+    "rod":  ("ROD1238", "ROD", "cpi_12m+margin",  Decimal("2.50"), Decimal("3.00"), date(2026, 12, 1), date(2038, 12, 1), 144),
 }
 
 
@@ -150,78 +205,90 @@ def test_parse_emission_fixture(fixture):
     assert e["name"]  # a non-empty product name
 
 
+def test_parse_emission_name_strips_site_suffix():
+    # The new page title is "Obligacje 10-letnie EDO - Obligacje skarbowe";
+    # the stored name keeps the product part (matching the pre-rebuild rows).
+    e = b.parse_emission(_fixture("edo.html"))
+    assert e["name"] == "Obligacje 10-letnie EDO"
+
+
 def test_parse_emission_none_without_series_row():
     assert b.parse_emission("<html><body><h1>Obligacje</h1><p>no list</p></body></html>") is None
 
 
-def test_parse_emission_rod1033_historical():
-    # The 21.1 rod1033.html fixture: an *archived* emission (sold 01-31.10.2021)
-    # whose own page renders its historical parameters, unlike the current ROD
-    # page (rod0938) used for the active emission.
-    e = b.parse_emission(_fixture("rod1033.html"))
-    assert e is not None
-    assert e["symbol"] == "ROD1033"
-    assert e["series_code"] == "ROD"
-    assert e["rate_rule"] == "cpi_12m+margin"
-    assert e["issue_date"] == date(2021, 10, 1)
-    assert e["maturity_date"] == date(2033, 10, 1)
-    assert e["margin"] == Decimal("1.50")
-    assert e["term_months"] == 144
-    assert e["name"]  # a non-empty product name
-
-
 # ---------------------------------------------------------------------------
-# parse_offer_emissions (incremental entry point)
+# parse_offer_series (incremental entry point)
 # ---------------------------------------------------------------------------
 
 
-def test_parse_offer_emissions_eight_unique():
-    urls = b.parse_offer_emissions(_fixture("oferta.html"))
+def test_parse_offer_series_eight_unique():
+    urls = b.parse_offer_series(_fixture("oferta.html"))
     assert len(urls) == 8
     assert len(set(urls)) == 8  # de-duplicated
-    assert all(u.startswith("/oferta-obligacji/") and u.endswith("/") for u in urls)
-    assert "/oferta-obligacji/obligacje-10-letnie-edo/edo0936/" in urls
+    assert all(u.startswith("/oferta/") and u.count("/") == 2 for u in urls)
+    assert "/oferta/obligacje-10-letnie-edo" in urls
+    assert "/oferta/obligacje-1-roczne-ror" in urls  # the renamed ROR slug
 
 
-def test_parse_offer_emissions_empty_for_unrelated():
-    assert b.parse_offer_emissions("<html></html>") == []
-
-
-# ---------------------------------------------------------------------------
-# parse_archive_codes (archive entry point)
-# ---------------------------------------------------------------------------
-
-
-def test_parse_archive_codes_fixture():
-    codes = b.parse_archive_codes(_fixture("emission_archive.html"))
-    assert len(codes) >= 400
-    symbols = {sym for _, sym, _url in codes}
-    assert "ROD1033" in symbols
-    # The selector only enumerates the 8 modern series; legacy POS/DOS/TOZ/KOS
-    # never appear as emission rows and are skipped by the series filter.
-    assert {series for series, _, _ in codes} <= set(b.SERIES_SLUGS)
-    assert {series for series, _, _ in codes} == set(b.SERIES_SLUGS)
-    # The classic EDO typo is captured as a (series, symbol, url_id) triple.
-    assert ("EDO", "EDO0829", "edo07829") in codes
-
-
-def test_parse_archive_codes_uses_display_text_not_url_id():
-    # The archive ships URL id typos for old EDO codes (id=edo07829 renders the
-    # EDO0829 emission) - the symbol must come from the display text, while the
-    # raw url_id stays available for building the fetch path.
-    html = (
-        '<option class="choices__inner" value="/listy-emisyjne/?id=edo07829,edo"'
-        ' data-id="edo">EDO0829</option>'
-    )
-    assert b.parse_archive_codes(html) == [("EDO", "EDO0829", "edo07829")]
-
-
-def test_parse_archive_codes_empty_for_unrelated():
-    assert b.parse_archive_codes("<html></html>") == []
+def test_parse_offer_series_empty_for_unrelated():
+    assert b.parse_offer_series("<html></html>") == []
 
 
 # ---------------------------------------------------------------------------
-# fetch_page — mocked httpx.get
+# parse_archive_catalogue (table filter-options API)
+# ---------------------------------------------------------------------------
+
+
+def test_parse_archive_catalogue_fixtures():
+    active = b.parse_archive_catalogue(_fixture_json("table_filter_options_active.json"))
+    archive = b.parse_archive_catalogue(_fixture_json("table_filter_options_archive.json"))
+    assert len(active) == 451
+    assert len(archive) == 281
+    symbols = {sym for _s, sym, _i, _d in active + archive}
+    assert len(symbols) == 730  # 2 emissions appear in both payloads
+    # Only the eight modern series — legacy POS/DOS/TOZ/KOS are filtered out.
+    assert {series for series, _sym, _i, _d in active + archive} == set(b.SERIES_SLUGS)
+    # The issue date comes from the first interest-period table label.
+    dates = {sym: issued for _s, sym, _i, issued in active + archive}
+    assert dates["EDO1236"] == date(2026, 12, 1)
+    assert dates["ROD1033"] == date(2021, 10, 1)
+    assert all(issued is not None for issued in dates.values())
+
+
+def test_parse_archive_catalogue_name_suffix_and_dates():
+    payload = [
+        {  # modern emission with a "last time offered" name suffix
+            "id": "edo9999",
+            "name": "EDO9999 - OSTATNI RAZ W OFERCIE",
+            "category": "edo",
+            "tables": [{"id": 1, "label": "2026-12-01 -> 2027-12-01"}],
+        },
+        {  # legacy series — out of scope
+            "id": "toz0725",
+            "name": "TOZ0725 - OSTATNI RAZ W OFERCIE",
+            "category": "toz",
+            "tables": [{"id": 2, "label": "2022-07-01 -> 2023-01-01"}],
+        },
+        {  # no tables -> unknown issue date
+            "id": "coi8888",
+            "name": "COI8888",
+            "category": "coi",
+            "tables": [],
+        },
+        "not-a-dict",
+    ]
+    assert b.parse_archive_catalogue(payload) == [
+        ("EDO", "EDO9999", "edo9999", date(2026, 12, 1)),
+        ("COI", "COI8888", "coi8888", None),
+    ]
+
+
+def test_parse_archive_catalogue_empty_for_unrelated():
+    assert b.parse_archive_catalogue([]) == []
+
+
+# ---------------------------------------------------------------------------
+# fetch_page / fetch_json — mocked httpx.get
 # ---------------------------------------------------------------------------
 
 
@@ -230,7 +297,7 @@ def test_fetch_page_returns_text_on_200(monkeypatch):
         return httpx.Response(200, text="OK", request=httpx.Request("GET", url))
 
     monkeypatch.setattr(b.httpx, "get", fake_get)
-    assert b.fetch_page("/oferta-obligacji/x/") == "OK"
+    assert b.fetch_page("/oferta/obligacje-10-letnie-edo") == "OK"
 
 
 def test_fetch_page_full_url_passthrough(monkeypatch):
@@ -251,21 +318,35 @@ def test_fetch_page_raises_on_non_200(monkeypatch):
 
     monkeypatch.setattr(b.httpx, "get", fake_get)
     with pytest.raises(b.BondFetchError):
-        b.fetch_page("/oferta-obligacji/x/")
+        b.fetch_page("/oferta/obligacje-10-letnie-edo")
+
+
+def test_fetch_json_passes_params_and_parses(monkeypatch):
+    seen = []
+
+    def fake_get(url, **kwargs):
+        seen.append((url, kwargs.get("params")))
+        return httpx.Response(
+            200, text='[{"id": 1}]', request=httpx.Request("GET", url)
+        )
+
+    monkeypatch.setattr(b.httpx, "get", fake_get)
+    assert b.fetch_json(b.TABLE_FILTER_URL, params={"archive": "true"}) == [{"id": 1}]
+    assert seen == [(b.TABLE_FILTER_URL, {"archive": "true"})]
+
+
+def test_fetch_json_raises_on_non_200(monkeypatch):
+    def fake_get(url, **kwargs):
+        return httpx.Response(500, text="boom", request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(b.httpx, "get", fake_get)
+    with pytest.raises(b.BondFetchError):
+        b.fetch_json(b.TABLE_FILTER_URL)
 
 
 # ---------------------------------------------------------------------------
 # run — mode plumbing (fetch mocked, DB disabled)
 # ---------------------------------------------------------------------------
-
-
-def _code_from_path(path: str) -> str | None:
-    """Map a fetched path to its fixture file name (series code, lower)."""
-    p = path.split("obligacjeskarbowe.pl", 1)[-1] if "obligacjeskarbowe.pl" in path else path
-    segs = [s for s in p.split("/") if s]
-    if len(segs) == 1:  # the bare /oferta-obligacji/ offer page
-        return None
-    return segs[1].rsplit("-", 1)[-1]
 
 
 @pytest.fixture
@@ -279,11 +360,30 @@ def mock_fetch(monkeypatch):
 
     def fake_fetch(path_or_url):
         calls.append(path_or_url)
-        code = _code_from_path(path_or_url)
-        return _fixture("oferta.html" if code is None else f"{code}.html")
+        if path_or_url == b.OFFER_URL:
+            return _fixture("oferta.html")
+        slug = path_or_url.rstrip("/").rsplit("/", 1)[-1]
+        return _fixture(f"{_SERIES_BY_SLUG[slug].lower()}.html")
 
     monkeypatch.setattr(b, "fetch_page", fake_fetch)
     monkeypatch.setattr(b.time, "sleep", lambda _s: None)
+    return calls
+
+
+@pytest.fixture
+def mock_fetch_json(monkeypatch):
+    calls: list[tuple[str, dict | None]] = []
+
+    def fake_json(path_or_url, params=None):
+        calls.append((path_or_url, params))
+        name = (
+            "table_filter_options_active.json"
+            if (params or {}).get("archive") == "false"
+            else "table_filter_options_archive.json"
+        )
+        return _fixture_json(name)
+
+    monkeypatch.setattr(b, "fetch_json", fake_json)
     return calls
 
 
@@ -291,49 +391,61 @@ def test_run_full_scrapes_all_series(no_db, mock_fetch):
     summary = b.run("full")
     assert summary["mode"] == "full"
     assert summary["fetched"] == 8
-    assert summary["emissions"] == 8
+    # DOR no longer publishes its margin — parsed but skipped as unpriced.
+    assert summary["emissions"] == 7
+    assert summary["unpriced"] == ["DOR1228"]
     assert "inserted" not in summary
-    assert set(summary["symbols"]) == {v[0] for v in _EXPECTED.values()}
-    assert set(mock_fetch) == {f"/oferta-obligacji/{slug}/" for slug in b.SERIES_SLUGS.values()}
+    assert set(summary["symbols"]) == {v[0] for v in _EXPECTED.values()} - {"DOR1228"}
+    assert set(mock_fetch) == {f"/oferta/{slug}" for slug in b.SERIES_SLUGS.values()}
 
 
 def test_run_incremental_uses_offer_page(no_db, mock_fetch):
     summary = b.run("incremental")
     assert summary["mode"] == "incremental"
     assert summary["fetched"] == 8
-    assert summary["emissions"] == 8
+    assert summary["emissions"] == 7
+    assert summary["unpriced"] == ["DOR1228"]
     assert mock_fetch[0] == b.OFFER_URL  # the offer page is fetched first
-    assert len(mock_fetch) == 9  # 1 offer page + 8 emissions
-    assert set(summary["symbols"]) == {v[0] for v in _EXPECTED.values()}
+    assert len(mock_fetch) == 9  # 1 offer page + 8 series pages
+    assert set(summary["symbols"]) == {v[0] for v in _EXPECTED.values()} - {"DOR1228"}
 
 
-def test_run_archive_backfills_all_modern_series(no_db, monkeypatch):
-    calls: list[str] = []
+def test_run_archive_reimports_actives_and_diffs_catalogue(no_db, mock_fetch, mock_fetch_json, monkeypatch):
+    # Freeze "today" so the recency window is deterministic.
+    class FrozenDate(date):
+        @classmethod
+        def today(cls):
+            return date(2026, 12, 15)
 
-    def fake_fetch(path_or_url):
-        calls.append(path_or_url)
-        if path_or_url == "/listy-emisyjne/":
-            return _fixture("emission_archive.html")
-        if path_or_url.endswith("/rod1033/"):
-            return _fixture("rod1033.html")  # the sampled historical emission
-        return _fixture(f"{_code_from_path(path_or_url)}.html")
-
-    monkeypatch.setattr(b, "fetch_page", fake_fetch)
-    monkeypatch.setattr(b.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(b, "date", FrozenDate)
 
     summary = b.run("archive")
     assert summary["mode"] == "archive"
-    assert summary["fetched"] == 449  # one page per /listy-emisyjne/ row
-    assert summary["emissions"] == 449
-    assert "inserted" not in summary
-    assert calls[0] == "/listy-emisyjne/"  # archive selector is fetched first
-    # A sampled emission resolves to its own historical per-series page…
-    assert "/oferta-obligacji/obligacje-12-letnie-rod/rod1033/" in calls
-    # …and the EDO URL typo (id=edo07829) resolves via the raw url_id — the
-    # display symbol lowercased (edo0829) 404s on the live site.
-    assert "/oferta-obligacji/obligacje-10-letnie-edo/edo07829/" in calls
-    assert "/oferta-obligacji/obligacje-10-letnie-edo/edo0829/" not in calls
-    assert "ROD1033" in summary["symbols"]
+    assert summary["catalogue"] == 730  # union of both API payloads, de-duplicated
+    assert summary["fetched"] == 8
+    assert summary["emissions"] == 7
+    assert summary["unpriced"] == ["DOR1228"]
+    assert "inserted" not in summary  # dry run
+    # Both archive flags were fetched from the table filter-options API.
+    assert [params for _url, params in mock_fetch_json] == [
+        {"archive": "false"},
+        {"archive": "true"},
+    ]
+    # Dry run: nothing is known in the DB, so every catalogue emission is a gap…
+    assert len(summary["missing"]) == 730 - 7
+    # …but only the recently-issued ones are flagged recent (the rest are
+    # pre-rebuild catalogue gaps).
+    cutoff = date(2026, 12, 15) - timedelta(days=b.RECENT_GAP_DAYS)
+    dates = {}
+    for name in ("table_filter_options_active.json", "table_filter_options_archive.json"):
+        for _series, sym, _id, issued in b.parse_archive_catalogue(_fixture_json(name)):
+            dates.setdefault(sym, issued)
+    expected_recent = sorted(
+        s for s in summary["missing"] if (dates.get(s) or date.min) >= cutoff
+    )
+    assert summary["missing_recent"] == expected_recent
+    assert expected_recent  # the December batch is recent — the list is non-empty
+    assert len(expected_recent) < len(summary["missing"])  # the bulk is historical
 
 
 def test_run_unknown_mode_raises(no_db, mock_fetch):
@@ -358,8 +470,8 @@ def test_run_logs_every_discovered_emission(no_db, mock_fetch, caplog):
 
     text = caplog.text
     assert "bond_series: starting mode=incremental" in text
-    assert "lists 8 active emission page(s)" in text
-    for symbol in ("EDO0936", "ROD0938"):  # the current emissions in the fixtures
+    assert "lists 8 series page(s)" in text
+    for symbol in ("EDO1236", "ROD1238"):  # the current emissions in the fixtures
         assert f"bond_series: parsed {symbol} series=" in text
     assert "bond_series: DATABASE_URL not set — dry run, nothing written" in text
     assert (
@@ -368,24 +480,25 @@ def test_run_logs_every_discovered_emission(no_db, mock_fetch, caplog):
     )
 
 
-def test_run_logs_archive_catalogue_size(no_db, monkeypatch, caplog):
-    calls: list[str] = []
+def test_run_logs_unpriced_emissions_as_warnings(no_db, mock_fetch, caplog):
+    with caplog.at_level(logging.WARNING, logger="openst.bond_series"):
+        b.run("incremental")
+    assert (
+        "bond_series: DOR1228 margin not published on /oferta/obligacje-2-letnie-dor "
+        "(list emisyjny PDF only) — skipped" in caplog.text
+    )
 
-    def fake_fetch(path_or_url):
-        calls.append(path_or_url)
-        if path_or_url == "/listy-emisyjne/":
-            return _fixture("emission_archive.html")
-        if path_or_url.endswith("/rod1033/"):
-            return _fixture("rod1033.html")
-        return _fixture(f"{_code_from_path(path_or_url)}.html")
 
-    monkeypatch.setattr(b, "fetch_page", fake_fetch)
-    monkeypatch.setattr(b.time, "sleep", lambda _s: None)
-
+def test_run_logs_archive_catalogue_size(no_db, mock_fetch, mock_fetch_json, caplog):
     with caplog.at_level(logging.INFO, logger="openst.bond_series"):
         b.run("archive")
-
-    assert "bond_series: /listy-emisyjne/ enumerates 449 modern-series emission(s)" in caplog.text
+    assert (
+        "bond_series: table filter-options API enumerates 730 modern-series emission(s)"
+        in caplog.text
+    )
+    # The dry run knows only the parsed actives, so the bulk of the catalogue is
+    # reported as one historical-gap line, not hundreds of warnings.
+    assert "historical catalogue emission(s) not in bond_series" in caplog.text
 
 
 def test_run_warns_on_a_page_without_an_emission(no_db, monkeypatch, caplog):
@@ -396,7 +509,7 @@ def test_run_warns_on_a_page_without_an_emission(no_db, monkeypatch, caplog):
         summary = b.run("full")
 
     assert summary["emissions"] == 0
-    assert "no emission rows on /oferta-obligacji/obligacje-3-miesieczne-ots/ — skipped" in caplog.text
+    assert "no emission rows on /oferta/obligacje-3-miesieczne-ots — skipped" in caplog.text
 
 
 def test_configure_logging_writes_to_stdout(capsys):
