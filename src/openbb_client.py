@@ -78,6 +78,25 @@ def _is_invalid_ticker(err: str) -> bool:
     return any(p in err.lower() for p in _INVALID_TICKER_PATTERNS)
 
 
+# #40 — FMP answers a symbol its subscription cannot serve with a 402 whose
+# message is about the *symbol*, not about the caller's rate: "Premium Query
+# Parameter: 'Special Endpoint : This value set for 'symbol' is not available
+# under your current subscription". It matched the "402"/"premium" rate-limit
+# patterns and blocked the whole provider — and because splits has no fallback
+# provider, one foreign or suffixed symbol (TXT.WA, AAPL.US) blacked out
+# splits for every symbol for the whole block window. That is a per-symbol
+# coverage fact, not a rate limit: it must never block.
+_PREMIUM_SYMBOL_PATTERNS = (
+    "premium query parameter",
+    "not available under your current subscription",
+)
+
+
+def _is_premium_symbol_error(err: str) -> bool:
+    e = err.lower()
+    return any(p in e for p in _PREMIUM_SYMBOL_PATTERNS)
+
+
 def _block_provider(provider: str, reason: str = "") -> None:
     until = datetime.now(timezone.utc) + timedelta(hours=PROVIDER_BLOCK_HOURS)
     # #40 — the block used to log nothing about *why*, so the split outage had
@@ -109,6 +128,12 @@ def _classify(provider_error: Exception, provider: str, subject: str) -> _Action
     None is a 404, and that difference is per-route and load-bearing.
     """
     err = str(provider_error)
+    if _is_premium_symbol_error(err):
+        # #40 — per-symbol premium gate, NOT a rate limit: the provider cannot
+        # serve THIS symbol. Try the next provider; never block (blocking here
+        # cascaded to every symbol because splits has no fallback provider).
+        logger.warning("Provider %s does not cover %s (symbol premium gate)", provider, subject)
+        return _Action.NEXT
     if _is_rate_limited(err):
         _block_provider(provider, err)
         return _Action.NEXT
@@ -492,11 +517,19 @@ def get_historical_splits(ticker: str) -> dict:
     failure is deliberately returned as ``unsupported``/``unavailable`` rather
     than being mistaken for a confirmed empty history.
     """
+    # #40 — FMP serves US listings under the bare ticker; the fleet's `.US`
+    # suffix (stooq/instruments convention, see stooqTickerFor) made FMP
+    # answer its per-symbol premium 402 for AAPL.US where AAPL works. Only
+    # `.US` is stripped — other suffixes (.WA, .DE, .L) identify a different
+    # listing and must reach the provider as-is.
+    provider_ticker = ticker
+    if provider_ticker.upper().endswith(".US") and len(provider_ticker) > 3:
+        provider_ticker = provider_ticker[:-3]
     for provider in SPLIT_PROVIDERS:
         if _provider_is_blocked(provider):
             continue
         try:
-            df = obb.equity.fundamental.historical_splits(ticker, provider=provider).to_df()
+            df = obb.equity.fundamental.historical_splits(provider_ticker, provider=provider).to_df()
             if df.empty:
                 return {"status": "confirmed_empty", "provider": provider, "events": []}
 
@@ -527,12 +560,20 @@ def get_historical_splits(ticker: str) -> dict:
                 })
             return {"status": "confirmed", "provider": provider, "events": events}
         except Exception as e:
-            action = _classify(e, provider, ticker)
-            if _is_rate_limited(str(e)):
+            err = str(e)
+            if _is_premium_symbol_error(err):
+                # #40 — FMP cannot serve THIS symbol (subscription/coverage
+                # gate on the symbol value). A per-symbol coverage fact, not a
+                # rate limit: report it honestly as unsupported and move on.
+                # Never block — that cascaded to every symbol.
+                logger.warning("Split provider does not cover %s: %s", ticker, err[:200])
+                return {"status": "unsupported", "provider": provider, "events": []}
+            _classify(e, provider, ticker)
+            if _is_rate_limited(err):
                 continue
             logger.warning("Split provider unavailable for %s: %s", ticker, e)
             return {
-                "status": "unsupported" if _is_invalid_ticker(str(e)) else "unavailable",
+                "status": "unsupported" if _is_invalid_ticker(err) else "unavailable",
                 "provider": provider,
                 "events": [],
             }

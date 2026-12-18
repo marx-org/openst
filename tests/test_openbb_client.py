@@ -16,6 +16,7 @@ from src.openbb_client import (
     get_dividend_yield,
     get_filings,
     get_fundamentals,
+    get_historical_splits,
     get_insider_trading,
     get_institutional_ownership,
     get_mda,
@@ -1468,7 +1469,7 @@ def test_get_calendar_dividend_dedupes_identical_rows(mock_obb):
 
 
 @patch("src.openbb_client.obb")
-def test_get_calendar_dividend_skips_rate_limited_provider(mock_obb):
+def test_get_calendar_dividend_moves_past_a_premium_402_provider(mock_obb):
     """fmp 402 (premium) must not abort the merge — nasdaq rows still surface."""
     us_df = _dividend_calendar_df(
         [
@@ -1495,7 +1496,15 @@ def test_get_calendar_dividend_skips_rate_limited_provider(mock_obb):
     mock_obb.equity.calendar.dividend.side_effect = by_provider
     result = get_calendar("dividend", "2026-08-20", "2026-12-31")
     assert [r["symbol"] for r in result] == ["AAPL"]
-    assert openbb_client._provider_is_blocked("fmp")
+    # #40 — a premium 402 is a coverage fact about the symbol/endpoint, not
+    # throttling: the merge moves on to nasdaq AND fmp stays unblocked for
+    # the symbols it does cover. It used to block fmp for a day — which is
+    # exactly what cascaded into the split outage (a quote walk on a foreign
+    # symbol blocked the only split provider). Genuine rate limits (429,
+    # quota 402s without the premium wording) still block — see
+    # test_rate_limit_block_is_backoff_not_a_daylong_blackout and
+    # test_get_profile_falls_back_to_yfinance.
+    assert not openbb_client._provider_is_blocked("fmp")
 
 
 @patch("src.openbb_client.obb")
@@ -2057,3 +2066,56 @@ def test_get_dividend_history_omits_currency_when_unknown(mock_obb, mock_ccy):
     result = get_dividend_history("AAPL")
 
     assert result and all("currency" not in r for r in result)
+
+
+# --- #40: FMP's per-symbol premium gate must never block the provider -------
+
+_FMP_PREMIUM_402 = (
+    "[Error] -> Unauthorized FMP request -> 402 -> Premium Query Parameter: "
+    "'Special Endpoint : This value set for 'symbol' is not available under "
+    "your current subscription please visit our subscription page"
+)
+
+
+def test_is_premium_symbol_error_matches_only_the_fmp_symbol_gate():
+    assert openbb_client._is_premium_symbol_error(_FMP_PREMIUM_402)
+    # Genuine rate limits must NOT be mistaken for the premium gate — those
+    # still block (backoff); the premium gate is a per-symbol coverage fact.
+    assert not openbb_client._is_premium_symbol_error("429 too many requests")
+    assert not openbb_client._is_premium_symbol_error("402 payment required")
+    assert not openbb_client._is_premium_symbol_error("daily quota exceeded")
+
+
+@patch("src.openbb_client.obb")
+def test_get_historical_splits_premium_symbol_is_unsupported_not_a_block(mock_obb):
+    """#40 — FMP answers a symbol it cannot serve with a 402 "Premium Query
+    Parameter" whose "402"/"premium" substrings matched the rate-limit
+    patterns: one foreign position (TXT.WA) blocked the only split provider
+    and blacked out splits for every symbol. It must report `unsupported`
+    for THAT symbol and leave the provider unblocked."""
+    mock_obb.equity.fundamental.historical_splits.side_effect = Exception(_FMP_PREMIUM_402)
+
+    result = get_historical_splits("TXT.WA")
+
+    assert result == {"status": "unsupported", "provider": "fmp", "events": []}
+    assert "fmp" not in openbb_client._provider_blocked_until
+
+
+@patch("src.openbb_client.obb")
+def test_get_historical_splits_strips_the_us_suffix_for_fmp(mock_obb):
+    """#40 — FMP serves US listings under the bare ticker; `AAPL.US` drew the
+    per-symbol 402 where `AAPL` returns the history. Other suffixes (.WA …)
+    identify a different listing and must NOT be stripped."""
+    mock_ok = MagicMock()
+    mock_ok.to_df.return_value = pd.DataFrame()
+    mock_obb.equity.fundamental.historical_splits.return_value = mock_ok
+
+    result = get_historical_splits("AAPL.US")
+
+    assert result["status"] == "confirmed_empty"
+    mock_obb.equity.fundamental.historical_splits.assert_called_once_with("AAPL", provider="fmp")
+
+    mock_obb.equity.fundamental.historical_splits.reset_mock()
+    mock_obb.equity.fundamental.historical_splits.side_effect = Exception("no data found")
+    get_historical_splits("TXT.WA")
+    mock_obb.equity.fundamental.historical_splits.assert_called_once_with("TXT.WA", provider="fmp")
