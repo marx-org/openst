@@ -40,10 +40,19 @@
       "norm_label": "_is_invalid_ticker()"
     },
     {
+      "label": "_is_premium_symbol_error()",
+      "file_type": "code",
+      "source_file": "openbb_client.py",
+      "source_location": "L95",
+      "id": "src_openbb_client_is_premium_symbol_error",
+      "community": 0,
+      "norm_label": "_is_premium_symbol_error()"
+    },
+    {
       "label": "_block_provider()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L81",
+      "source_location": "L100",
       "id": "src_openbb_client_block_provider",
       "community": 0,
       "norm_label": "_block_provider()"
@@ -52,7 +61,7 @@
       "label": "_provider_is_blocked()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L91",
+      "source_location": "L110",
       "id": "src_openbb_client_provider_is_blocked",
       "community": 0,
       "norm_label": "_provider_is_blocked()"
@@ -61,7 +70,7 @@
       "label": "_Action",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L97",
+      "source_location": "L116",
       "id": "src_openbb_client_action",
       "community": 0,
       "norm_label": "_action"
@@ -79,7 +88,7 @@
       "label": "_classify()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L102",
+      "source_location": "L121",
       "id": "src_openbb_client_classify",
       "community": 0,
       "norm_label": "_classify()"
@@ -88,7 +97,7 @@
       "label": "_check_pays_dividend()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L122",
+      "source_location": "L147",
       "id": "src_openbb_client_check_pays_dividend",
       "community": 0,
       "norm_label": "_check_pays_dividend()"
@@ -97,7 +106,7 @@
       "label": "get_dividend_yield()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L147",
+      "source_location": "L172",
       "id": "src_openbb_client_get_dividend_yield",
       "community": 0,
       "norm_label": "get_dividend_yield()"
@@ -106,43 +115,43 @@
       "label": "_remember_symbol_currency()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L203",
+      "source_location": "L228",
       "id": "src_openbb_client_remember_symbol_currency",
-      "community": 3,
+      "community": 6,
       "norm_label": "_remember_symbol_currency()"
     },
     {
       "label": "_is_pence_currency()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L212",
+      "source_location": "L237",
       "id": "src_openbb_client_is_pence_currency",
-      "community": 3,
+      "community": 6,
       "norm_label": "_is_pence_currency()"
     },
     {
       "label": "_symbol_currency()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L226",
+      "source_location": "L251",
       "id": "src_openbb_client_symbol_currency",
-      "community": 3,
+      "community": 6,
       "norm_label": "_symbol_currency()"
     },
     {
       "label": "_needs_gbx_normalization()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L242",
+      "source_location": "L267",
       "id": "src_openbb_client_needs_gbx_normalization",
-      "community": 0,
+      "community": 6,
       "norm_label": "_needs_gbx_normalization()"
     },
     {
       "label": "_gbx_to_gbp()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L269",
+      "source_location": "L294",
       "id": "src_openbb_client_gbx_to_gbp",
       "community": 0,
       "norm_label": "_gbx_to_gbp()"
@@ -151,7 +160,7 @@
       "label": "get_price_history()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L279",
+      "source_location": "L304",
       "id": "src_openbb_client_get_price_history",
       "community": 0,
       "norm_label": "get_price_history()"
@@ -160,7 +169,7 @@
       "label": "_forecast_status()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L306",
+      "source_location": "L331",
       "id": "src_openbb_client_forecast_status",
       "community": 0,
       "norm_label": "_forecast_status()"
@@ -169,7 +178,7 @@
       "label": "_normalise_dividend_df()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L313",
+      "source_location": "L338",
       "id": "src_openbb_client_normalise_dividend_df",
       "community": 0,
       "norm_label": "_normalise_dividend_df()"
@@ -178,16 +187,16 @@
       "label": "_attach_dividend_currency()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L368",
+      "source_location": "L393",
       "id": "src_openbb_client_attach_dividend_currency",
-      "community": 3,
+      "community": 6,
       "norm_label": "_attach_dividend_currency()"
     },
     {
       "label": "get_dividend_history()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L390",
+      "source_location": "L415",
       "id": "src_openbb_client_get_dividend_history",
       "community": 0,
       "norm_label": "get_dividend_history()"
@@ -196,7 +205,7 @@
       "label": "_plain()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L439",
+      "source_location": "L464",
       "id": "src_openbb_client_plain",
       "community": 2,
       "norm_label": "_plain()"
@@ -205,25 +214,25 @@
       "label": "_safe_float()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L458",
+      "source_location": "L483",
       "id": "src_openbb_client_safe_float",
-      "community": 0,
+      "community": 3,
       "norm_label": "_safe_float()"
     },
     {
       "label": "_safe_int()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L469",
+      "source_location": "L494",
       "id": "src_openbb_client_safe_int",
-      "community": 5,
+      "community": 3,
       "norm_label": "_safe_int()"
     },
     {
       "label": "_df_records()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L480",
+      "source_location": "L505",
       "id": "src_openbb_client_df_records",
       "community": 0,
       "norm_label": "_df_records()"
@@ -232,7 +241,7 @@
       "label": "get_historical_splits()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L488",
+      "source_location": "L513",
       "id": "src_openbb_client_get_historical_splits",
       "community": 0,
       "norm_label": "get_historical_splits()"
@@ -241,16 +250,16 @@
       "label": "_df_single_long_records()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L542",
+      "source_location": "L583",
       "id": "src_openbb_client_df_single_long_records",
-      "community": 4,
+      "community": 5,
       "norm_label": "_df_single_long_records()"
     },
     {
       "label": "_single_record()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L559",
+      "source_location": "L600",
       "id": "src_openbb_client_single_record",
       "community": 0,
       "norm_label": "_single_record()"
@@ -259,7 +268,7 @@
       "label": "get_profile()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L579",
+      "source_location": "L620",
       "id": "src_openbb_client_get_profile",
       "community": 0,
       "norm_label": "get_profile()"
@@ -268,7 +277,7 @@
       "label": "get_quote()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L587",
+      "source_location": "L628",
       "id": "src_openbb_client_get_quote",
       "community": 0,
       "norm_label": "get_quote()"
@@ -277,7 +286,7 @@
       "label": "get_metrics()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L595",
+      "source_location": "L636",
       "id": "src_openbb_client_get_metrics",
       "community": 0,
       "norm_label": "get_metrics()"
@@ -286,7 +295,7 @@
       "label": "get_projections()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L603",
+      "source_location": "L644",
       "id": "src_openbb_client_get_projections",
       "community": 0,
       "norm_label": "get_projections()"
@@ -295,25 +304,25 @@
       "label": "_ohlcv_row()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L631",
+      "source_location": "L672",
       "id": "src_openbb_client_ohlcv_row",
-      "community": 5,
+      "community": 3,
       "norm_label": "_ohlcv_row()"
     },
     {
       "label": "_ohlcv_rows()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L655",
+      "source_location": "L696",
       "id": "src_openbb_client_ohlcv_rows",
-      "community": 5,
+      "community": 3,
       "norm_label": "_ohlcv_rows()"
     },
     {
       "label": "get_ohlcv_history()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L665",
+      "source_location": "L706",
       "id": "src_openbb_client_get_ohlcv_history",
       "community": 0,
       "norm_label": "get_ohlcv_history()"
@@ -322,16 +331,16 @@
       "label": "_provider_has_key()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L695",
+      "source_location": "L736",
       "id": "src_openbb_client_provider_has_key",
-      "community": 10,
+      "community": 4,
       "norm_label": "_provider_has_key()"
     },
     {
       "label": "get_crypto_ohlcv()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L701",
+      "source_location": "L742",
       "id": "src_openbb_client_get_crypto_ohlcv",
       "community": 0,
       "norm_label": "get_crypto_ohlcv()"
@@ -340,16 +349,16 @@
       "label": "get_crypto_quote()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L718",
+      "source_location": "L759",
       "id": "src_openbb_client_get_crypto_quote",
-      "community": 0,
+      "community": 3,
       "norm_label": "get_crypto_quote()"
     },
     {
       "label": "_crypto_search_row()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L769",
+      "source_location": "L810",
       "id": "src_openbb_client_crypto_search_row",
       "community": 4,
       "norm_label": "_crypto_search_row()"
@@ -358,7 +367,7 @@
       "label": "get_crypto_profile()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L802",
+      "source_location": "L843",
       "id": "src_openbb_client_get_crypto_profile",
       "community": 4,
       "norm_label": "get_crypto_profile()"
@@ -367,7 +376,7 @@
       "label": "get_crypto_search()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L831",
+      "source_location": "L872",
       "id": "src_openbb_client_get_crypto_search",
       "community": 0,
       "norm_label": "get_crypto_search()"
@@ -376,16 +385,16 @@
       "label": "get_bond_ohlcv()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L856",
+      "source_location": "L897",
       "id": "src_openbb_client_get_bond_ohlcv",
-      "community": 5,
+      "community": 3,
       "norm_label": "get_bond_ohlcv()"
     },
     {
       "label": "get_bond_quote()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L875",
+      "source_location": "L916",
       "id": "src_openbb_client_get_bond_quote",
       "community": 5,
       "norm_label": "get_bond_quote()"
@@ -394,7 +403,7 @@
       "label": "_bond_profile_from_db()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L911",
+      "source_location": "L952",
       "id": "src_openbb_client_bond_profile_from_db",
       "community": 12,
       "norm_label": "_bond_profile_from_db()"
@@ -403,7 +412,7 @@
       "label": "get_bond_profile()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L943",
+      "source_location": "L984",
       "id": "src_openbb_client_get_bond_profile",
       "community": 12,
       "norm_label": "get_bond_profile()"
@@ -412,7 +421,7 @@
       "label": "get_corp_bond_profile()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L965",
+      "source_location": "L1006",
       "id": "src_openbb_client_get_corp_bond_profile",
       "community": 12,
       "norm_label": "get_corp_bond_profile()"
@@ -421,25 +430,25 @@
       "label": "_bond_search_from_db()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L986",
+      "source_location": "L1027",
       "id": "src_openbb_client_bond_search_from_db",
-      "community": 10,
+      "community": 4,
       "norm_label": "_bond_search_from_db()"
     },
     {
       "label": "search_bonds()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1012",
+      "source_location": "L1053",
       "id": "src_openbb_client_search_bonds",
-      "community": 10,
+      "community": 4,
       "norm_label": "search_bonds()"
     },
     {
       "label": "get_fundamentals()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1034",
+      "source_location": "L1075",
       "id": "src_openbb_client_get_fundamentals",
       "community": 0,
       "norm_label": "get_fundamentals()"
@@ -448,7 +457,7 @@
       "label": "_merged_dividend_calendar()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1067",
+      "source_location": "L1108",
       "id": "src_openbb_client_merged_dividend_calendar",
       "community": 0,
       "norm_label": "_merged_dividend_calendar()"
@@ -457,7 +466,7 @@
       "label": "get_calendar()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1104",
+      "source_location": "L1145",
       "id": "src_openbb_client_get_calendar",
       "community": 0,
       "norm_label": "get_calendar()"
@@ -466,7 +475,7 @@
       "label": "search_equities()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1126",
+      "source_location": "L1167",
       "id": "src_openbb_client_search_equities",
       "community": 0,
       "norm_label": "search_equities()"
@@ -475,7 +484,7 @@
       "label": "_split_symbols()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1144",
+      "source_location": "L1185",
       "id": "src_openbb_client_split_symbols",
       "community": 2,
       "norm_label": "_split_symbols()"
@@ -484,7 +493,7 @@
       "label": "_news_source()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1159",
+      "source_location": "L1200",
       "id": "src_openbb_client_news_source",
       "community": 2,
       "norm_label": "_news_source()"
@@ -493,7 +502,7 @@
       "label": "get_company_news()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1170",
+      "source_location": "L1211",
       "id": "src_openbb_client_get_company_news",
       "community": 2,
       "norm_label": "get_company_news()"
@@ -502,7 +511,7 @@
       "label": "get_insider_trading()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1219",
+      "source_location": "L1260",
       "id": "src_openbb_client_get_insider_trading",
       "community": 0,
       "norm_label": "get_insider_trading()"
@@ -511,16 +520,16 @@
       "label": "get_institutional_ownership()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1239",
+      "source_location": "L1280",
       "id": "src_openbb_client_get_institutional_ownership",
-      "community": 11,
+      "community": 10,
       "norm_label": "get_institutional_ownership()"
     },
     {
       "label": "get_filings()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1259",
+      "source_location": "L1300",
       "id": "src_openbb_client_get_filings",
       "community": 0,
       "norm_label": "get_filings()"
@@ -529,27 +538,27 @@
       "label": "get_mda()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1279",
+      "source_location": "L1320",
       "id": "src_openbb_client_get_mda",
-      "community": 4,
+      "community": 5,
       "norm_label": "get_mda()"
     },
     {
       "label": "get_logo()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1302",
+      "source_location": "L1343",
       "id": "src_openbb_client_get_logo",
-      "community": 11,
+      "community": 10,
       "norm_label": "get_logo()"
     },
     {
       "label": "UnknownFundCategory",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1366",
+      "source_location": "L1407",
       "id": "src_openbb_client_unknownfundcategory",
-      "community": 3,
+      "community": 7,
       "norm_label": "unknownfundcategory"
     },
     {
@@ -558,34 +567,34 @@
       "source_file": "",
       "source_location": "",
       "id": "exception",
-      "community": 6,
+      "community": 8,
       "norm_label": "exception"
     },
     {
       "label": "_select_analizy_series()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1377",
+      "source_location": "L1418",
       "id": "src_openbb_client_select_analizy_series",
-      "community": 3,
+      "community": 7,
       "norm_label": "_select_analizy_series()"
     },
     {
       "label": "_analizy_currency()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1390",
+      "source_location": "L1431",
       "id": "src_openbb_client_analizy_currency",
-      "community": 3,
+      "community": 7,
       "norm_label": "_analizy_currency()"
     },
     {
       "label": "get_fund_category_history()",
       "file_type": "code",
       "source_file": "openbb_client.py",
-      "source_location": "L1399",
+      "source_location": "L1440",
       "id": "src_openbb_client_get_fund_category_history",
-      "community": 3,
+      "community": 7,
       "norm_label": "get_fund_category_history()"
     },
     {
@@ -601,8 +610,8 @@
       "label": "Decide what a provider-walk loop does about an exception, and log it once.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L103",
-      "id": "src_openbb_client_rationale_103",
+      "source_location": "L122",
+      "id": "src_openbb_client_rationale_122",
       "community": 0,
       "norm_label": "decide what a provider-walk loop does about an exception, and log it once."
     },
@@ -610,8 +619,8 @@
       "label": "Return True if ticker has any dividend history across all providers.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L123",
-      "id": "src_openbb_client_rationale_123",
+      "source_location": "L148",
+      "id": "src_openbb_client_rationale_148",
       "community": 0,
       "norm_label": "return true if ticker has any dividend history across all providers."
     },
@@ -619,44 +628,44 @@
       "label": "Record a resolved currency in the bounded currency cache.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L204",
-      "id": "src_openbb_client_rationale_204",
-      "community": 3,
+      "source_location": "L229",
+      "id": "src_openbb_client_rationale_229",
+      "community": 6,
       "norm_label": "record a resolved currency in the bounded currency cache."
     },
     {
       "label": "True for pence-denominated currency labels.      OpenBB/yfinance labels LSE penc",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L213",
-      "id": "src_openbb_client_rationale_213",
-      "community": 3,
+      "source_location": "L238",
+      "id": "src_openbb_client_rationale_238",
+      "community": 6,
       "norm_label": "true for pence-denominated currency labels.      openbb/yfinance labels lse penc"
     },
     {
       "label": "Provider-declared currency for `ticker`, or None if it can't be determined.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L227",
-      "id": "src_openbb_client_rationale_227",
-      "community": 3,
+      "source_location": "L252",
+      "id": "src_openbb_client_rationale_252",
+      "community": 6,
       "norm_label": "provider-declared currency for `ticker`, or none if it can't be determined."
     },
     {
       "label": "yfinance quotes *pence* LSE (London, `.L`) lines in GBX (pence/100).      BYG.L",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L243",
-      "id": "src_openbb_client_rationale_243",
-      "community": 0,
+      "source_location": "L268",
+      "id": "src_openbb_client_rationale_268",
+      "community": 6,
       "norm_label": "yfinance quotes *pence* lse (london, `.l`) lines in gbx (pence/100).      byg.l"
     },
     {
       "label": "Divide every price field of a pence-denominated row set by 100.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L270",
-      "id": "src_openbb_client_rationale_270",
+      "source_location": "L295",
+      "id": "src_openbb_client_rationale_295",
       "community": 0,
       "norm_label": "divide every price field of a pence-denominated row set by 100."
     },
@@ -664,8 +673,8 @@
       "label": "Flatten an equity.fundamental.dividends dataframe into pay/forecast rows.      P",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L314",
-      "id": "src_openbb_client_rationale_314",
+      "source_location": "L339",
+      "id": "src_openbb_client_rationale_339",
       "community": 0,
       "norm_label": "flatten an equity.fundamental.dividends dataframe into pay/forecast rows.      p"
     },
@@ -673,17 +682,17 @@
       "label": "Fill per-row currency from the resolved instrument currency.      The audit (pfi",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L369",
-      "id": "src_openbb_client_rationale_369",
-      "community": 3,
+      "source_location": "L394",
+      "id": "src_openbb_client_rationale_394",
+      "community": 6,
       "norm_label": "fill per-row currency from the resolved instrument currency.      the audit (pfi"
     },
     {
       "label": "Convert a pandas/numpy cell into a JSON-safe primitive.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L440",
-      "id": "src_openbb_client_rationale_440",
+      "source_location": "L465",
+      "id": "src_openbb_client_rationale_465",
       "community": 2,
       "norm_label": "convert a pandas/numpy cell into a json-safe primitive."
     },
@@ -691,26 +700,26 @@
       "label": "Round and return a float, or None for NaN/None/non-numeric values.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L459",
-      "id": "src_openbb_client_rationale_459",
-      "community": 0,
+      "source_location": "L484",
+      "id": "src_openbb_client_rationale_484",
+      "community": 3,
       "norm_label": "round and return a float, or none for nan/none/non-numeric values."
     },
     {
       "label": "Return an int, or None for NaN/None/non-numeric values.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L470",
-      "id": "src_openbb_client_rationale_470",
-      "community": 5,
+      "source_location": "L495",
+      "id": "src_openbb_client_rationale_495",
+      "community": 3,
       "norm_label": "return an int, or none for nan/none/non-numeric values."
     },
     {
       "label": "Return normalized split events and provider coverage status.      OpenBB's histo",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L489",
-      "id": "src_openbb_client_rationale_489",
+      "source_location": "L514",
+      "id": "src_openbb_client_rationale_514",
       "community": 0,
       "norm_label": "return normalized split events and provider coverage status.      openbb's histo"
     },
@@ -718,53 +727,53 @@
       "label": "Return the single record from an OpenBB to_df() result.      Most OpenBB endpoin",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L543",
-      "id": "src_openbb_client_rationale_543",
-      "community": 4,
+      "source_location": "L584",
+      "id": "src_openbb_client_rationale_584",
+      "community": 5,
       "norm_label": "return the single record from an openbb to_df() result.      most openbb endpoin"
     },
     {
       "label": "Build one OHLCV record, or None when the bar has no usable close.      open/high",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L632",
-      "id": "src_openbb_client_rationale_632",
-      "community": 5,
+      "source_location": "L673",
+      "id": "src_openbb_client_rationale_673",
+      "community": 3,
       "norm_label": "build one ohlcv record, or none when the bar has no usable close.      open/high"
     },
     {
       "label": "Build OHLCV records from a frame, dropping bars with no usable close.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L656",
-      "id": "src_openbb_client_rationale_656",
-      "community": 5,
+      "source_location": "L697",
+      "id": "src_openbb_client_rationale_697",
+      "community": 3,
       "norm_label": "build ohlcv records from a frame, dropping bars with no usable close."
     },
     {
       "label": "Crypto providers requiring a key are only tried when the key is set.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L696",
-      "id": "src_openbb_client_rationale_696",
-      "community": 10,
+      "source_location": "L737",
+      "id": "src_openbb_client_rationale_737",
+      "community": 4,
       "norm_label": "crypto providers requiring a key are only tried when the key is set."
     },
     {
       "label": "Latest quote, derived from the last two bars.      Fetches a short window rather",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L719",
-      "id": "src_openbb_client_rationale_719",
-      "community": 0,
+      "source_location": "L760",
+      "id": "src_openbb_client_rationale_760",
+      "community": 3,
       "norm_label": "latest quote, derived from the last two bars.      fetches a short window rather"
     },
     {
       "label": "The one crypto-search row that is exactly ``pair``, or ``None``.      The search",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L770",
-      "id": "src_openbb_client_rationale_770",
+      "source_location": "L811",
+      "id": "src_openbb_client_rationale_811",
       "community": 4,
       "norm_label": "the one crypto-search row that is exactly ``pair``, or ``none``.      the search"
     },
@@ -772,8 +781,8 @@
       "label": "Quote-derived price/currency plus the search leg's name and supply.      The bod",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L803",
-      "id": "src_openbb_client_rationale_803",
+      "source_location": "L844",
+      "id": "src_openbb_client_rationale_844",
       "community": 4,
       "norm_label": "quote-derived price/currency plus the search leg's name and supply.      the bod"
     },
@@ -781,17 +790,17 @@
       "label": "Priced redemption OHLCV series for a savings-bond emission (D79 19.7).      Call",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L857",
-      "id": "src_openbb_client_rationale_857",
-      "community": 12,
+      "source_location": "L898",
+      "id": "src_openbb_client_rationale_898",
+      "community": 3,
       "norm_label": "priced redemption ohlcv series for a savings-bond emission (d79 19.7).      call"
     },
     {
       "label": "Current computed price for a savings-bond emission (plan 34.2).      Takes the l",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L876",
-      "id": "src_openbb_client_rationale_876",
+      "source_location": "L917",
+      "id": "src_openbb_client_rationale_917",
       "community": 5,
       "norm_label": "current computed price for a savings-bond emission (plan 34.2).      takes the l"
     },
@@ -799,8 +808,8 @@
       "label": "Read a bond emission's 10-column row from Postgres (D79 21.3).      Returns ``No",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L912",
-      "id": "src_openbb_client_rationale_912",
+      "source_location": "L953",
+      "id": "src_openbb_client_rationale_953",
       "community": 12,
       "norm_label": "read a bond emission's 10-column row from postgres (d79 21.3).      returns ``no"
     },
@@ -808,8 +817,8 @@
       "label": "Issue parameters for a known savings-bond emission (D79 19.7).      DB-first: re",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L944",
-      "id": "src_openbb_client_rationale_944",
+      "source_location": "L985",
+      "id": "src_openbb_client_rationale_985",
       "community": 12,
       "norm_label": "issue parameters for a known savings-bond emission (d79 19.7).      db-first: re"
     },
@@ -817,8 +826,8 @@
       "label": "Profile metadata for a Catalyst corporate bond (D80 25.3).      Routed through t",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L966",
-      "id": "src_openbb_client_rationale_966",
+      "source_location": "L1007",
+      "id": "src_openbb_client_rationale_1007",
       "community": 12,
       "norm_label": "profile metadata for a catalyst corporate bond (d80 25.3).      routed through t"
     },
@@ -826,26 +835,26 @@
       "label": "Search savings-bond emissions in Postgres (D79 21.3).      Matches every emissio",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L987",
-      "id": "src_openbb_client_rationale_987",
-      "community": 10,
+      "source_location": "L1028",
+      "id": "src_openbb_client_rationale_1028",
+      "community": 4,
       "norm_label": "search savings-bond emissions in postgres (d79 21.3).      matches every emissio"
     },
     {
       "label": "Search savings-bond emissions by symbol prefix or name substring (D79 19.7).",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1013",
-      "id": "src_openbb_client_rationale_1013",
-      "community": 10,
+      "source_location": "L1054",
+      "id": "src_openbb_client_rationale_1054",
+      "community": 4,
       "norm_label": "search savings-bond emissions by symbol prefix or name substring (d79 19.7)."
     },
     {
       "label": "Return ``{\"provider\": <name>, \"rows\": [...]}`` for the first provider that answe",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1035",
-      "id": "src_openbb_client_rationale_1035",
+      "source_location": "L1076",
+      "id": "src_openbb_client_rationale_1076",
       "community": 0,
       "norm_label": "return ``{\"provider\": <name>, \"rows\": [...]}`` for the first provider that answe"
     },
@@ -853,8 +862,8 @@
       "label": "\u00a752.6 \u2014 merge the dividend calendar across CALENDAR_PROVIDERS.      The global d",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1068",
-      "id": "src_openbb_client_rationale_1068",
+      "source_location": "L1109",
+      "id": "src_openbb_client_rationale_1109",
       "community": 0,
       "norm_label": "\u00a752.6 \u2014 merge the dividend calendar across calendar_providers.      the global d"
     },
@@ -862,8 +871,8 @@
       "label": "Normalize an OpenBB `symbols` cell (comma string or list) to a symbol list.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1145",
-      "id": "src_openbb_client_rationale_1145",
+      "source_location": "L1186",
+      "id": "src_openbb_client_rationale_1186",
       "community": 2,
       "norm_label": "normalize an openbb `symbols` cell (comma string or list) to a symbol list."
     },
@@ -871,8 +880,8 @@
       "label": "Resolve the news outlet name: prefer `publisher.name`, else the author string.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1160",
-      "id": "src_openbb_client_rationale_1160",
+      "source_location": "L1201",
+      "id": "src_openbb_client_rationale_1201",
       "community": 2,
       "norm_label": "resolve the news outlet name: prefer `publisher.name`, else the author string."
     },
@@ -880,8 +889,8 @@
       "label": "Company news articles, provider-fallback across COMPANY_NEWS_PROVIDERS.      Rec",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1177",
-      "id": "src_openbb_client_rationale_1177",
+      "source_location": "L1218",
+      "id": "src_openbb_client_rationale_1218",
       "community": 2,
       "norm_label": "company news articles, provider-fallback across company_news_providers.      rec"
     },
@@ -889,8 +898,8 @@
       "label": "SEC Form 4 insider transactions (director/officer purchases & sales).",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1220",
-      "id": "src_openbb_client_rationale_1220",
+      "source_location": "L1261",
+      "id": "src_openbb_client_rationale_1261",
       "community": 0,
       "norm_label": "sec form 4 insider transactions (director/officer purchases & sales)."
     },
@@ -898,17 +907,17 @@
       "label": "SEC Form 13F institutional holdings (filed quarterly by $100M+ AUM managers).",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1240",
-      "id": "src_openbb_client_rationale_1240",
-      "community": 11,
+      "source_location": "L1281",
+      "id": "src_openbb_client_rationale_1281",
+      "community": 10,
       "norm_label": "sec form 13f institutional holdings (filed quarterly by $100m+ aum managers)."
     },
     {
       "label": "SEC EDGAR filing index (10-K, 10-Q, 8-K, etc.) with access URLs.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1260",
-      "id": "src_openbb_client_rationale_1260",
+      "source_location": "L1301",
+      "id": "src_openbb_client_rationale_1301",
       "community": 0,
       "norm_label": "sec edgar filing index (10-k, 10-q, 8-k, etc.) with access urls."
     },
@@ -916,54 +925,54 @@
       "label": "Management Discussion & Analysis section from the latest SEC 10-K/10-Q (SEC-only",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1280",
-      "id": "src_openbb_client_rationale_1280",
-      "community": 3,
+      "source_location": "L1321",
+      "id": "src_openbb_client_rationale_1321",
+      "community": 5,
       "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only"
     },
     {
       "label": "Resolve a logo URL for the ticker via the D34 chain.      1. FMP keyless CDN (im",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1303",
-      "id": "src_openbb_client_rationale_1303",
-      "community": 11,
+      "source_location": "L1344",
+      "id": "src_openbb_client_rationale_1344",
+      "community": 10,
       "norm_label": "resolve a logo url for the ticker via the d34 chain.      1. fmp keyless cdn (im"
     },
     {
       "label": "The category code does not exist upstream (analizy.pl answered 404).      Distin",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1367",
-      "id": "src_openbb_client_rationale_1367",
-      "community": 3,
+      "source_location": "L1408",
+      "id": "src_openbb_client_rationale_1408",
+      "community": 7,
       "norm_label": "the category code does not exist upstream (analizy.pl answered 404).      distin"
     },
     {
       "label": "Pick the non-empty price series from an analizy.pl quotation payload.      Selec",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1378",
-      "id": "src_openbb_client_rationale_1378",
-      "community": 3,
+      "source_location": "L1419",
+      "id": "src_openbb_client_rationale_1419",
+      "community": 7,
       "norm_label": "pick the non-empty price series from an analizy.pl quotation payload.      selec"
     },
     {
       "label": "Currency declared by the source, preferring the series' own value.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1391",
-      "id": "src_openbb_client_rationale_1391",
-      "community": 3,
+      "source_location": "L1432",
+      "id": "src_openbb_client_rationale_1432",
+      "community": 7,
       "norm_label": "currency declared by the source, preferring the series' own value."
     },
     {
       "label": "NAV history for one Polish fund category, as [{\"date\", \"close\"}, ...].      `cod",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
-      "source_location": "L1402",
-      "id": "src_openbb_client_rationale_1402",
-      "community": 3,
+      "source_location": "L1443",
+      "id": "src_openbb_client_rationale_1443",
+      "community": 7,
       "norm_label": "nav history for one polish fund category, as [{\"date\", \"close\"}, ...].      `cod"
     },
     {
@@ -972,7 +981,7 @@
       "source_file": "jsonio.py",
       "source_location": "L1",
       "id": "jsonio_py",
-      "community": 21,
+      "community": 22,
       "norm_label": "jsonio.py"
     },
     {
@@ -981,7 +990,7 @@
       "source_file": "jsonio.py",
       "source_location": "L36",
       "id": "src_jsonio_json_safe",
-      "community": 21,
+      "community": 22,
       "norm_label": "json_safe()"
     },
     {
@@ -990,7 +999,7 @@
       "source_file": "jsonio.py",
       "source_location": "L51",
       "id": "src_jsonio_dumps",
-      "community": 21,
+      "community": 22,
       "norm_label": "dumps()"
     },
     {
@@ -999,7 +1008,7 @@
       "source_file": "jsonio.py",
       "source_location": "L1",
       "id": "src_jsonio_rationale_1",
-      "community": 21,
+      "community": 22,
       "norm_label": "json serialization that never emits invalid json and never corrupts strings.  pa"
     },
     {
@@ -1008,7 +1017,7 @@
       "source_file": "jsonio.py",
       "source_location": "L37",
       "id": "src_jsonio_rationale_37",
-      "community": 21,
+      "community": 22,
       "norm_label": "return ``value`` with every non-finite float replaced by ``none``.      recurses"
     },
     {
@@ -1017,7 +1026,7 @@
       "source_file": "jsonio.py",
       "source_location": "L52",
       "id": "src_jsonio_rationale_52",
-      "community": 21,
+      "community": 22,
       "norm_label": "serialize to a json string that is always parseable.      ``default=str`` keeps"
     },
     {
@@ -1026,7 +1035,7 @@
       "source_file": "db.py",
       "source_location": "L1",
       "id": "db_py",
-      "community": 20,
+      "community": 21,
       "norm_label": "db.py"
     },
     {
@@ -1035,7 +1044,7 @@
       "source_file": "db.py",
       "source_location": "L22",
       "id": "src_db_database_url",
-      "community": 20,
+      "community": 21,
       "norm_label": "database_url()"
     },
     {
@@ -1044,7 +1053,7 @@
       "source_file": "db.py",
       "source_location": "L26",
       "id": "src_db_get_conn",
-      "community": 20,
+      "community": 21,
       "norm_label": "get_conn()"
     },
     {
@@ -1053,7 +1062,7 @@
       "source_file": "db.py",
       "source_location": "L36",
       "id": "src_db_ensure_journal",
-      "community": 20,
+      "community": 21,
       "norm_label": "_ensure_journal()"
     },
     {
@@ -1062,7 +1071,7 @@
       "source_file": "db.py",
       "source_location": "L51",
       "id": "src_db_pending",
-      "community": 20,
+      "community": 21,
       "norm_label": "_pending()"
     },
     {
@@ -1071,7 +1080,7 @@
       "source_file": "db.py",
       "source_location": "L59",
       "id": "src_db_migrate",
-      "community": 20,
+      "community": 21,
       "norm_label": "migrate()"
     },
     {
@@ -1080,7 +1089,7 @@
       "source_file": "db.py",
       "source_location": "L1",
       "id": "src_db_rationale_1",
-      "community": 20,
+      "community": 21,
       "norm_label": "thin postgres access for openst (d79 \u2014 retail savings bonds).  reads ``database_"
     },
     {
@@ -1089,7 +1098,7 @@
       "source_file": "db.py",
       "source_location": "L27",
       "id": "src_db_rationale_27",
-      "community": 20,
+      "community": 21,
       "norm_label": "open a plain psycopg2 connection. requires ``database_url`` to be set."
     },
     {
@@ -1098,7 +1107,7 @@
       "source_file": "db.py",
       "source_location": "L60",
       "id": "src_db_rationale_60",
-      "community": 20,
+      "community": 21,
       "norm_label": "apply pending migrations from ``migrations/``, journaling each exactly once."
     },
     {
@@ -1107,7 +1116,7 @@
       "source_file": "memdebug.py",
       "source_location": "L1",
       "id": "memdebug_py",
-      "community": 13,
+      "community": 14,
       "norm_label": "memdebug.py"
     },
     {
@@ -1116,7 +1125,7 @@
       "source_file": "memdebug.py",
       "source_location": "L65",
       "id": "src_memdebug_enabled",
-      "community": 13,
+      "community": 14,
       "norm_label": "enabled()"
     },
     {
@@ -1125,7 +1134,7 @@
       "source_file": "memdebug.py",
       "source_location": "L70",
       "id": "src_memdebug_start",
-      "community": 13,
+      "community": 14,
       "norm_label": "start()"
     },
     {
@@ -1134,7 +1143,7 @@
       "source_file": "memdebug.py",
       "source_location": "L83",
       "id": "src_memdebug_snapshot",
-      "community": 13,
+      "community": 14,
       "norm_label": "snapshot()"
     },
     {
@@ -1143,7 +1152,7 @@
       "source_file": "memdebug.py",
       "source_location": "L90",
       "id": "src_memdebug_rss_bytes",
-      "community": 13,
+      "community": 14,
       "norm_label": "rss_bytes()"
     },
     {
@@ -1152,7 +1161,7 @@
       "source_file": "memdebug.py",
       "source_location": "L119",
       "id": "src_memdebug_object_census",
-      "community": 13,
+      "community": 14,
       "norm_label": "object_census()"
     },
     {
@@ -1161,7 +1170,7 @@
       "source_file": "memdebug.py",
       "source_location": "L139",
       "id": "src_memdebug_report",
-      "community": 13,
+      "community": 14,
       "norm_label": "report()"
     },
     {
@@ -1170,7 +1179,7 @@
       "source_file": "memdebug.py",
       "source_location": "L170",
       "id": "src_memdebug_diff_report",
-      "community": 13,
+      "community": 14,
       "norm_label": "diff_report()"
     },
     {
@@ -1179,7 +1188,7 @@
       "source_file": "memdebug.py",
       "source_location": "L196",
       "id": "src_memdebug_uptime",
-      "community": 13,
+      "community": 14,
       "norm_label": "_uptime()"
     },
     {
@@ -1188,7 +1197,7 @@
       "source_file": "memdebug.py",
       "source_location": "L1",
       "id": "src_memdebug_rationale_1",
-      "community": 13,
+      "community": 14,
       "norm_label": "\u00a773 \u2014 heap introspection for the openst memory leak.  both replicas were oomkill"
     },
     {
@@ -1197,7 +1206,7 @@
       "source_file": "memdebug.py",
       "source_location": "L66",
       "id": "src_memdebug_rationale_66",
-      "community": 13,
+      "community": 14,
       "norm_label": "true when heap tracing is running (i.e. ``mem_debug=1`` at boot)."
     },
     {
@@ -1206,7 +1215,7 @@
       "source_file": "memdebug.py",
       "source_location": "L71",
       "id": "src_memdebug_rationale_71",
-      "community": 13,
+      "community": 14,
       "norm_label": "start tracing. no-op when already running, and a no-op without ``mem_debug``."
     },
     {
@@ -1215,7 +1224,7 @@
       "source_file": "memdebug.py",
       "source_location": "L84",
       "id": "src_memdebug_rationale_84",
-      "community": 13,
+      "community": 14,
       "norm_label": "take a heap snapshot, or ``none`` when tracing is off."
     },
     {
@@ -1224,7 +1233,7 @@
       "source_file": "memdebug.py",
       "source_location": "L91",
       "id": "src_memdebug_rationale_91",
-      "community": 13,
+      "community": 14,
       "norm_label": "resident set size in bytes, 0 only if the platform offers no way to read it."
     },
     {
@@ -1233,7 +1242,7 @@
       "source_file": "memdebug.py",
       "source_location": "L120",
       "id": "src_memdebug_rationale_120",
-      "community": 13,
+      "community": 14,
       "norm_label": "counts of the container types a leak would actually accumulate in.      called o"
     },
     {
@@ -1242,7 +1251,7 @@
       "source_file": "memdebug.py",
       "source_location": "L140",
       "id": "src_memdebug_rationale_140",
-      "community": 13,
+      "community": 14,
       "norm_label": "the payload behind ``get /__mem``.      deliberately cheap enough to poll. ``rss"
     },
     {
@@ -1251,7 +1260,7 @@
       "source_file": "memdebug.py",
       "source_location": "L171",
       "id": "src_memdebug_rationale_171",
-      "community": 13,
+      "community": 14,
       "norm_label": "largest growth between two :func:`snapshot` results.      this is the call that"
     },
     {
@@ -1260,7 +1269,7 @@
       "source_file": "cache.py",
       "source_location": "L1",
       "id": "cache_py",
-      "community": 7,
+      "community": 9,
       "norm_label": "cache.py"
     },
     {
@@ -1269,7 +1278,7 @@
       "source_file": "cache.py",
       "source_location": "L18",
       "id": "src_cache_rediscache",
-      "community": 7,
+      "community": 9,
       "norm_label": "rediscache"
     },
     {
@@ -1278,7 +1287,7 @@
       "source_file": "cache.py",
       "source_location": "L19",
       "id": "src_cache_rediscache_init",
-      "community": 7,
+      "community": 9,
       "norm_label": ".__init__()"
     },
     {
@@ -1287,7 +1296,7 @@
       "source_file": "cache.py",
       "source_location": "L30",
       "id": "src_cache_rediscache_get",
-      "community": 7,
+      "community": 9,
       "norm_label": ".get()"
     },
     {
@@ -1296,7 +1305,7 @@
       "source_file": "cache.py",
       "source_location": "L39",
       "id": "src_cache_rediscache_set",
-      "community": 8,
+      "community": 11,
       "norm_label": ".set()"
     },
     {
@@ -1305,7 +1314,7 @@
       "source_file": "cache.py",
       "source_location": "L45",
       "id": "src_cache_rediscache_ping",
-      "community": 7,
+      "community": 9,
       "norm_label": ".ping()"
     },
     {
@@ -1314,7 +1323,7 @@
       "source_file": "cache.py",
       "source_location": "L1",
       "id": "src_cache_rationale_1",
-      "community": 7,
+      "community": 9,
       "norm_label": "redis access for openst.  every read and write degrades to a miss/none instead o"
     },
     {
@@ -1323,7 +1332,7 @@
       "source_file": "cache.py",
       "source_location": "L46",
       "id": "src_cache_rationale_46",
-      "community": 7,
+      "community": 9,
       "norm_label": "true when redis is reachable. used by the readiness probe, not /health."
     },
     {
@@ -1350,7 +1359,7 @@
       "source_file": "main.py",
       "source_location": "L104",
       "id": "src_main_safejsonresponse",
-      "community": 7,
+      "community": 9,
       "norm_label": "_safejsonresponse"
     },
     {
@@ -1359,7 +1368,7 @@
       "source_file": "",
       "source_location": "",
       "id": "jsonresponse",
-      "community": 7,
+      "community": 9,
       "norm_label": "jsonresponse"
     },
     {
@@ -1368,7 +1377,7 @@
       "source_file": "main.py",
       "source_location": "L112",
       "id": "src_main_safejsonresponse_render",
-      "community": 7,
+      "community": 9,
       "norm_label": ".render()"
     },
     {
@@ -1440,7 +1449,7 @@
       "source_file": "main.py",
       "source_location": "L211",
       "id": "src_main_ready",
-      "community": 7,
+      "community": 9,
       "norm_label": "ready()"
     },
     {
@@ -1746,7 +1755,7 @@
       "source_file": "main.py",
       "source_location": "L701",
       "id": "src_main_corp_bond_catalogue",
-      "community": 27,
+      "community": 1,
       "norm_label": "corp_bond_catalogue()"
     },
     {
@@ -1773,7 +1782,7 @@
       "source_file": "main.py",
       "source_location": "L799",
       "id": "src_main_fund_catalogue",
-      "community": 6,
+      "community": 8,
       "norm_label": "fund_catalogue()"
     },
     {
@@ -1782,7 +1791,7 @@
       "source_file": "main.py",
       "source_location": "L835",
       "id": "src_main_fund_search",
-      "community": 6,
+      "community": 1,
       "norm_label": "fund_search()"
     },
     {
@@ -1791,7 +1800,7 @@
       "source_file": "main.py",
       "source_location": "L105",
       "id": "src_main_rationale_105",
-      "community": 7,
+      "community": 9,
       "norm_label": "jsonresponse that serializes nan/inf floats as null instead of crashing.      de"
     },
     {
@@ -1827,7 +1836,7 @@
       "source_file": "main.py",
       "source_location": "L212",
       "id": "src_main_rationale_212",
-      "community": 7,
+      "community": 9,
       "norm_label": "readiness \u2014 is this pod able to serve traffic usefully?      fails on redis. wit"
     },
     {
@@ -1872,7 +1881,7 @@
       "source_file": "main.py",
       "source_location": "L702",
       "id": "src_main_rationale_702",
-      "community": 27,
+      "community": 1,
       "norm_label": "full listed corp-bond catalogue as a tickerref csv (d80 25.3).      single serve"
     },
     {
@@ -1890,7 +1899,7 @@
       "source_file": "main.py",
       "source_location": "L800",
       "id": "src_main_rationale_800",
-      "community": 6,
+      "community": 8,
       "norm_label": "the analizy.pl fund-category catalogue as a tickerref csv (\u00a778 step 2).      **a"
     },
     {
@@ -1899,7 +1908,7 @@
       "source_file": "main.py",
       "source_location": "L836",
       "id": "src_main_rationale_836",
-      "community": 6,
+      "community": 1,
       "norm_label": "search fund categories by code or name.      the provider-side leg for funds, an"
     },
     {
@@ -1908,7 +1917,7 @@
       "source_file": "otel.py",
       "source_location": "L1",
       "id": "otel_py",
-      "community": 24,
+      "community": 25,
       "norm_label": "otel.py"
     },
     {
@@ -1917,7 +1926,7 @@
       "source_file": "otel.py",
       "source_location": "L27",
       "id": "src_otel_ensure_otel",
-      "community": 24,
+      "community": 25,
       "norm_label": "_ensure_otel()"
     },
     {
@@ -1926,7 +1935,7 @@
       "source_file": "otel.py",
       "source_location": "L52",
       "id": "src_otel_setup_otel",
-      "community": 24,
+      "community": 25,
       "norm_label": "setup_otel()"
     },
     {
@@ -1935,7 +1944,7 @@
       "source_file": "otel.py",
       "source_location": "L1",
       "id": "src_otel_rationale_1",
-      "community": 24,
+      "community": 25,
       "norm_label": "opentelemetry bootstrap for openst (d56).  sets up the prometheus metric pipelin"
     },
     {
@@ -1944,7 +1953,7 @@
       "source_file": "otel.py",
       "source_location": "L28",
       "id": "src_otel_rationale_28",
-      "community": 24,
+      "community": 25,
       "norm_label": "one meterprovider per process, shared by every app instance.      the global ote"
     },
     {
@@ -1953,7 +1962,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L1",
       "id": "importers_bond_series_py",
-      "community": 8,
+      "community": 11,
       "norm_label": "bond_series.py"
     },
     {
@@ -1962,7 +1971,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L143",
       "id": "importers_bond_series_bondfetcherror",
-      "community": 17,
+      "community": 18,
       "norm_label": "bondfetcherror"
     },
     {
@@ -1971,7 +1980,7 @@
       "source_file": "",
       "source_location": "",
       "id": "runtimeerror",
-      "community": 14,
+      "community": 15,
       "norm_label": "runtimeerror"
     },
     {
@@ -1980,7 +1989,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L152",
       "id": "importers_bond_series_norm",
-      "community": 9,
+      "community": 13,
       "norm_label": "_norm()"
     },
     {
@@ -1989,7 +1998,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L157",
       "id": "importers_bond_series_dec",
-      "community": 18,
+      "community": 19,
       "norm_label": "_dec()"
     },
     {
@@ -1998,7 +2007,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L166",
       "id": "importers_bond_series_page_text",
-      "community": 19,
+      "community": 20,
       "norm_label": "_page_text()"
     },
     {
@@ -2007,7 +2016,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L174",
       "id": "importers_bond_series_parse_pl_date",
-      "community": 22,
+      "community": 23,
       "norm_label": "_parse_pl_date()"
     },
     {
@@ -2016,7 +2025,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L183",
       "id": "importers_bond_series_add_months",
-      "community": 19,
+      "community": 20,
       "norm_label": "add_months()"
     },
     {
@@ -2025,7 +2034,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L197",
       "id": "importers_bond_series_parse_detail_list",
-      "community": 9,
+      "community": 13,
       "norm_label": "parse_detail_list()"
     },
     {
@@ -2034,7 +2043,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L230",
       "id": "importers_bond_series_row",
-      "community": 9,
+      "community": 13,
       "norm_label": "_row()"
     },
     {
@@ -2043,7 +2052,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L238",
       "id": "importers_bond_series_classify_rate",
-      "community": 23,
+      "community": 24,
       "norm_label": "_classify_rate()"
     },
     {
@@ -2052,7 +2061,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L248",
       "id": "importers_bond_series_extract_margin",
-      "community": 9,
+      "community": 13,
       "norm_label": "_extract_margin()"
     },
     {
@@ -2061,7 +2070,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L277",
       "id": "importers_bond_series_extract_fee",
-      "community": 18,
+      "community": 19,
       "norm_label": "_extract_fee()"
     },
     {
@@ -2070,7 +2079,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L286",
       "id": "importers_bond_series_parse_emission",
-      "community": 9,
+      "community": 13,
       "norm_label": "parse_emission()"
     },
     {
@@ -2079,7 +2088,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L338",
       "id": "importers_bond_series_parse_offer_series",
-      "community": 8,
+      "community": 11,
       "norm_label": "parse_offer_series()"
     },
     {
@@ -2088,7 +2097,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L355",
       "id": "importers_bond_series_parse_archive_catalogue",
-      "community": 8,
+      "community": 11,
       "norm_label": "parse_archive_catalogue()"
     },
     {
@@ -2097,7 +2106,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L396",
       "id": "importers_bond_series_fetch_page",
-      "community": 17,
+      "community": 18,
       "norm_label": "fetch_page()"
     },
     {
@@ -2106,7 +2115,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L410",
       "id": "importers_bond_series_fetch_json",
-      "community": 8,
+      "community": 11,
       "norm_label": "fetch_json()"
     },
     {
@@ -2115,7 +2124,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L425",
       "id": "importers_bond_series_sleep",
-      "community": 8,
+      "community": 11,
       "norm_label": "_sleep()"
     },
     {
@@ -2124,7 +2133,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L430",
       "id": "importers_bond_series_configure_logging",
-      "community": 8,
+      "community": 11,
       "norm_label": "configure_logging()"
     },
     {
@@ -2133,7 +2142,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L451",
       "id": "importers_bond_series_scrape_series_pages",
-      "community": 8,
+      "community": 11,
       "norm_label": "_scrape_series_pages()"
     },
     {
@@ -2142,7 +2151,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L489",
       "id": "importers_bond_series_archive_catalogue",
-      "community": 8,
+      "community": 11,
       "norm_label": "_archive_catalogue()"
     },
     {
@@ -2151,7 +2160,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L505",
       "id": "importers_bond_series_db_symbols",
-      "community": 8,
+      "community": 11,
       "norm_label": "_db_symbols()"
     },
     {
@@ -2160,7 +2169,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L511",
       "id": "importers_bond_series_run",
-      "community": 16,
+      "community": 17,
       "norm_label": "run()"
     },
     {
@@ -2169,7 +2178,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L559",
       "id": "importers_bond_series_run_archive",
-      "community": 8,
+      "community": 11,
       "norm_label": "_run_archive()"
     },
     {
@@ -2178,7 +2187,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L638",
       "id": "importers_bond_series_upsert_bonds",
-      "community": 16,
+      "community": 17,
       "norm_label": "upsert_bonds()"
     },
     {
@@ -2187,7 +2196,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L687",
       "id": "importers_bond_series_main",
-      "community": 8,
+      "community": 11,
       "norm_label": "main()"
     },
     {
@@ -2196,7 +2205,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L1",
       "id": "importers_bond_series_rationale_1",
-      "community": 8,
+      "community": 11,
       "norm_label": "savings-bond series importer (d79 19.4) \u2014 obligacjeskarbowe.pl -> openst.bond_se"
     },
     {
@@ -2205,7 +2214,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L144",
       "id": "importers_bond_series_rationale_144",
-      "community": 17,
+      "community": 18,
       "norm_label": "raised when obligacjeskarbowe.pl returns a non-200 for a fetch."
     },
     {
@@ -2214,7 +2223,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L153",
       "id": "importers_bond_series_rationale_153",
-      "community": 9,
+      "community": 13,
       "norm_label": "normalise whitespace (incl. ``&nbsp;``) in an html text fragment."
     },
     {
@@ -2223,7 +2232,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L158",
       "id": "importers_bond_series_rationale_158",
-      "community": 18,
+      "community": 19,
       "norm_label": "parse a polish number (comma decimal, possible \"z\u0142\"/\"%\" suffix) as a decimal."
     },
     {
@@ -2232,7 +2241,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L167",
       "id": "importers_bond_series_rationale_167",
-      "community": 19,
+      "community": 20,
       "norm_label": "whole-page text with scripts/styles stripped and whitespace normalised."
     },
     {
@@ -2241,7 +2250,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L175",
       "id": "importers_bond_series_rationale_175",
-      "community": 22,
+      "community": 23,
       "norm_label": "parse the first ``dd.mm.yyyy`` date in a fragment (polish format)."
     },
     {
@@ -2250,7 +2259,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L184",
       "id": "importers_bond_series_rationale_184",
-      "community": 19,
+      "community": 20,
       "norm_label": "calendar-add whole months, clamping the day to the target month's last day."
     },
     {
@@ -2259,7 +2268,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L198",
       "id": "importers_bond_series_rationale_198",
-      "community": 9,
+      "community": 13,
       "norm_label": "extract the product-details table rows into a ``{label: value}`` map.      since"
     },
     {
@@ -2268,7 +2277,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L231",
       "id": "importers_bond_series_rationale_231",
-      "community": 9,
+      "community": 13,
       "norm_label": "first value whose normalised label starts with ``prefix`` (ascii-safe)."
     },
     {
@@ -2277,7 +2286,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L239",
       "id": "importers_bond_series_rationale_239",
-      "community": 23,
+      "community": 24,
       "norm_label": "map the \"oprocentowanie\" prose to a ``rate_rule`` value."
     },
     {
@@ -2286,7 +2295,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L249",
       "id": "importers_bond_series_rationale_249",
-      "community": 9,
+      "community": 13,
       "norm_label": "pull the rate/margin percentage out of the \"oprocentowanie\" prose.      * cpi-li"
     },
     {
@@ -2295,7 +2304,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L278",
       "id": "importers_bond_series_rationale_278",
-      "community": 18,
+      "community": 19,
       "norm_label": "redemption fee ``b``: the *last* \"op\u0142ata wynosi x z\u0142\" (current schedule),     fa"
     },
     {
@@ -2304,7 +2313,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L287",
       "id": "importers_bond_series_rationale_287",
-      "community": 9,
+      "community": 13,
       "norm_label": "parse one series page into a ``bond_series`` row dict.      returns ``none`` whe"
     },
     {
@@ -2313,7 +2322,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L339",
       "id": "importers_bond_series_rationale_339",
-      "community": 8,
+      "community": 11,
       "norm_label": "series page paths (``/oferta/{slug}``) listed on the current-offer page,     de-"
     },
     {
@@ -2322,7 +2331,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L356",
       "id": "importers_bond_series_rationale_356",
-      "community": 8,
+      "community": 11,
       "norm_label": "emission ``(series_code, symbol, url_id, issue_date)`` rows from the     treasur"
     },
     {
@@ -2331,7 +2340,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L397",
       "id": "importers_bond_series_rationale_397",
-      "community": 17,
+      "community": 18,
       "norm_label": "get a page (following redirects); raise :class:`bondfetcherror` on a non-200."
     },
     {
@@ -2340,7 +2349,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L411",
       "id": "importers_bond_series_rationale_411",
-      "community": 8,
+      "community": 11,
       "norm_label": "get a json endpoint (following redirects); raise :class:`bondfetcherror` on a no"
     },
     {
@@ -2349,7 +2358,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L431",
       "id": "importers_bond_series_rationale_431",
-      "community": 8,
+      "community": 11,
       "norm_label": "route importer log lines to stdout (the summary json stays on stdout too)."
     },
     {
@@ -2358,7 +2367,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L452",
       "id": "importers_bond_series_rationale_452",
-      "community": 8,
+      "community": 11,
       "norm_label": "fetch each series page and parse its active emission.      returns ``(emissions,"
     },
     {
@@ -2367,7 +2376,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L490",
       "id": "importers_bond_series_rationale_490",
-      "community": 8,
+      "community": 11,
       "norm_label": "every modern-series emission from the table filter-options api (current + archiv"
     },
     {
@@ -2376,7 +2385,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L512",
       "id": "importers_bond_series_rationale_512",
-      "community": 16,
+      "community": 17,
       "norm_label": "fetch (and, with a db, insert) emissions for a mode; returns a summary dict."
     },
     {
@@ -2385,7 +2394,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L560",
       "id": "importers_bond_series_rationale_560",
-      "community": 8,
+      "community": 11,
       "norm_label": "monthly pass: re-import the eight active series, then diff the site's     emissi"
     },
     {
@@ -2394,7 +2403,7 @@
       "source_file": "importers/bond_series.py",
       "source_location": "L639",
       "id": "importers_bond_series_rationale_639",
-      "community": 16,
+      "community": 17,
       "norm_label": "insert emissions into ``openst.bond_series``, ignoring duplicate symbols.      e"
     },
     {
@@ -2403,7 +2412,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L1",
       "id": "importers_corp_bond_catalogue_py",
-      "community": 15,
+      "community": 16,
       "norm_label": "corp_bond_catalogue.py"
     },
     {
@@ -2412,7 +2421,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L80",
       "id": "importers_corp_bond_catalogue_cell_text",
-      "community": 15,
+      "community": 16,
       "norm_label": "_cell_text()"
     },
     {
@@ -2421,7 +2430,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L85",
       "id": "importers_corp_bond_catalogue_parse_catalogue_page",
-      "community": 15,
+      "community": 16,
       "norm_label": "parse_catalogue_page()"
     },
     {
@@ -2430,7 +2439,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L131",
       "id": "importers_corp_bond_catalogue_to_tickerref_csv",
-      "community": 15,
+      "community": 16,
       "norm_label": "to_tickerref_csv()"
     },
     {
@@ -2439,7 +2448,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L160",
       "id": "importers_corp_bond_catalogue_fetch_catalogue",
-      "community": 15,
+      "community": 16,
       "norm_label": "fetch_catalogue()"
     },
     {
@@ -2448,7 +2457,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L178",
       "id": "importers_corp_bond_catalogue_configure_logging",
-      "community": 15,
+      "community": 16,
       "norm_label": "configure_logging()"
     },
     {
@@ -2457,7 +2466,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L187",
       "id": "importers_corp_bond_catalogue_run",
-      "community": 15,
+      "community": 16,
       "norm_label": "run()"
     },
     {
@@ -2466,7 +2475,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L209",
       "id": "importers_corp_bond_catalogue_main",
-      "community": 15,
+      "community": 16,
       "norm_label": "main()"
     },
     {
@@ -2475,7 +2484,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L1",
       "id": "importers_corp_bond_catalogue_rationale_1",
-      "community": 15,
+      "community": 16,
       "norm_label": "catalyst corporate-bond catalogue importer (d80 25.3).  data source: ``https://o"
     },
     {
@@ -2484,7 +2493,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L81",
       "id": "importers_corp_bond_catalogue_rationale_81",
-      "community": 15,
+      "community": 16,
       "norm_label": "normalise a ``<td>`` to stripped, single-spaced text."
     },
     {
@@ -2493,7 +2502,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L86",
       "id": "importers_corp_bond_catalogue_rationale_86",
-      "community": 15,
+      "community": 16,
       "norm_label": "parse one ``wyszukiwarka-obligacji-notowanych`` page into row dicts.      return"
     },
     {
@@ -2502,7 +2511,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L132",
       "id": "importers_corp_bond_catalogue_rationale_132",
-      "community": 15,
+      "community": 16,
       "norm_label": "render parsed catalogue rows as the tickerref-sync csv.      ``asset_type`` is p"
     },
     {
@@ -2511,7 +2520,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L161",
       "id": "importers_corp_bond_catalogue_rationale_161",
-      "community": 15,
+      "community": 16,
       "norm_label": "fetch (and parse) the whole listed-bond catalogue.      the page is server-compl"
     },
     {
@@ -2520,7 +2529,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L179",
       "id": "importers_corp_bond_catalogue_rationale_179",
-      "community": 15,
+      "community": 16,
       "norm_label": "route importer log lines to stdout (the csv/summary stay on stdout too)."
     },
     {
@@ -2529,7 +2538,7 @@
       "source_file": "importers/corp_bond_catalogue.py",
       "source_location": "L188",
       "id": "importers_corp_bond_catalogue_rationale_188",
-      "community": 15,
+      "community": 16,
       "norm_label": "scrape the catalogue and emit the tickerref csv.      ``output`` is a file path"
     },
     {
@@ -2538,7 +2547,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L1",
       "id": "importers_cpi_py",
-      "community": 14,
+      "community": 15,
       "norm_label": "cpi.py"
     },
     {
@@ -2547,7 +2556,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L42",
       "id": "importers_cpi_cpifetcherror",
-      "community": 14,
+      "community": 15,
       "norm_label": "cpifetcherror"
     },
     {
@@ -2556,7 +2565,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L46",
       "id": "importers_cpi_build_url",
-      "community": 14,
+      "community": 15,
       "norm_label": "build_url()"
     },
     {
@@ -2565,7 +2574,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L58",
       "id": "importers_cpi_parse_cpi_rows",
-      "community": 14,
+      "community": 15,
       "norm_label": "parse_cpi_rows()"
     },
     {
@@ -2574,7 +2583,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L75",
       "id": "importers_cpi_fetch_cpi",
-      "community": 14,
+      "community": 15,
       "norm_label": "fetch_cpi()"
     },
     {
@@ -2583,7 +2592,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L91",
       "id": "importers_cpi_upsert_cpi",
-      "community": 14,
+      "community": 15,
       "norm_label": "upsert_cpi()"
     },
     {
@@ -2592,7 +2601,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L109",
       "id": "importers_cpi_run",
-      "community": 14,
+      "community": 15,
       "norm_label": "run()"
     },
     {
@@ -2601,7 +2610,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L129",
       "id": "importers_cpi_main",
-      "community": 14,
+      "community": 15,
       "norm_label": "main()"
     },
     {
@@ -2610,7 +2619,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L1",
       "id": "importers_cpi_rationale_1",
-      "community": 14,
+      "community": 15,
       "norm_label": "cpi importer (d79 19.3) \u2014 obligacje.pl 12m inflation -> openst.cpi_12m.  data so"
     },
     {
@@ -2619,7 +2628,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L43",
       "id": "importers_cpi_rationale_43",
-      "community": 14,
+      "community": 15,
       "norm_label": "raised when obligacje.pl returns a non-200 or a page with no cpi rows."
     },
     {
@@ -2628,7 +2637,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L47",
       "id": "importers_cpi_rationale_47",
-      "community": 14,
+      "community": 15,
       "norm_label": "build the obligacje.pl inflacja url for a date range (max when empty)."
     },
     {
@@ -2637,7 +2646,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L59",
       "id": "importers_cpi_rationale_59",
-      "community": 14,
+      "community": 15,
       "norm_label": "extract ``(date, value)`` rows from the arraytodatatable js block.      rows com"
     },
     {
@@ -2646,7 +2655,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L78",
       "id": "importers_cpi_rationale_78",
-      "community": 14,
+      "community": 15,
       "norm_label": "fetch cpi rows from obligacje.pl for the given range (max when empty)."
     },
     {
@@ -2655,7 +2664,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L92",
       "id": "importers_cpi_rationale_92",
-      "community": 14,
+      "community": 15,
       "norm_label": "insert cpi rows into ``openst.cpi_12m``, ignoring duplicate dates.      returns"
     },
     {
@@ -2664,7 +2673,7 @@
       "source_file": "importers/cpi.py",
       "source_location": "L110",
       "id": "importers_cpi_rationale_110",
-      "community": 14,
+      "community": 15,
       "norm_label": "fetch (+ possibly insert) cpi data for a mode; returns a summary dict."
     },
     {
@@ -2682,7 +2691,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L1",
       "id": "importers_fund_catalogue_py",
-      "community": 6,
+      "community": 8,
       "norm_label": "fund_catalogue.py"
     },
     {
@@ -2691,7 +2700,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L70",
       "id": "importers_fund_catalogue_catalogueunavailable",
-      "community": 6,
+      "community": 8,
       "norm_label": "catalogueunavailable"
     },
     {
@@ -2700,7 +2709,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L74",
       "id": "importers_fund_catalogue_load_rows",
-      "community": 6,
+      "community": 8,
       "norm_label": "load_rows()"
     },
     {
@@ -2709,7 +2718,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L93",
       "id": "importers_fund_catalogue_to_tickerref_csv",
-      "community": 6,
+      "community": 8,
       "norm_label": "to_tickerref_csv()"
     },
     {
@@ -2718,7 +2727,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L125",
       "id": "importers_fund_catalogue_base_fund_code",
-      "community": 6,
+      "community": 8,
       "norm_label": "_base_fund_code()"
     },
     {
@@ -2727,7 +2736,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L136",
       "id": "importers_fund_catalogue_search",
-      "community": 6,
+      "community": 8,
       "norm_label": "search()"
     },
     {
@@ -2736,7 +2745,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L1",
       "id": "importers_fund_catalogue_rationale_1",
-      "community": 6,
+      "community": 8,
       "norm_label": "analizy.pl fund-category catalogue (plan \u00a778).  unlike every other catalogue her"
     },
     {
@@ -2745,7 +2754,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L71",
       "id": "importers_fund_catalogue_rationale_71",
-      "community": 6,
+      "community": 8,
       "norm_label": "the snapshot is missing or unparseable \u2014 a deployment fault, not a miss."
     },
     {
@@ -2754,7 +2763,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L75",
       "id": "importers_fund_catalogue_rationale_75",
-      "community": 6,
+      "community": 8,
       "norm_label": "parse the snapshot into dicts. raises catalogueunavailable if absent.      delib"
     },
     {
@@ -2763,7 +2772,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L94",
       "id": "importers_fund_catalogue_rationale_94",
-      "community": 6,
+      "community": 8,
       "norm_label": "render catalogue rows in the tickerref-sync csv shape (``analizy::`` keys)."
     },
     {
@@ -2772,7 +2781,7 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L126",
       "id": "importers_fund_catalogue_rationale_126",
-      "community": 6,
+      "community": 8,
       "norm_label": "``ing01w`` -> ``ing01``; ``ing01`` -> ``ing01`` (already a fund).      trailing"
     },
     {
@@ -2781,8 +2790,377 @@
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L137",
       "id": "importers_fund_catalogue_rationale_137",
-      "community": 6,
+      "community": 8,
       "norm_label": "case-insensitive match on code, alias or name. empty query -> [].      substring"
+    },
+    {
+      "label": "Decide what a provider-walk loop does about an exception, and log it once.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L103",
+      "community": 0,
+      "norm_label": "decide what a provider-walk loop does about an exception, and log it once.",
+      "id": "src_openbb_client_rationale_103"
+    },
+    {
+      "label": "Return True if ticker has any dividend history across all providers.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L123",
+      "community": 0,
+      "norm_label": "return true if ticker has any dividend history across all providers.",
+      "id": "src_openbb_client_rationale_123"
+    },
+    {
+      "label": "Record a resolved currency in the bounded currency cache.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L204",
+      "community": 6,
+      "norm_label": "record a resolved currency in the bounded currency cache.",
+      "id": "src_openbb_client_rationale_204"
+    },
+    {
+      "label": "True for pence-denominated currency labels.      OpenBB/yfinance labels LSE penc",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L213",
+      "community": 6,
+      "norm_label": "true for pence-denominated currency labels.      openbb/yfinance labels lse penc",
+      "id": "src_openbb_client_rationale_213"
+    },
+    {
+      "label": "Provider-declared currency for `ticker`, or None if it can't be determined.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L227",
+      "community": 6,
+      "norm_label": "provider-declared currency for `ticker`, or none if it can't be determined.",
+      "id": "src_openbb_client_rationale_227"
+    },
+    {
+      "label": "yfinance quotes *pence* LSE (London, `.L`) lines in GBX (pence/100).      BYG.L",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L243",
+      "community": 6,
+      "norm_label": "yfinance quotes *pence* lse (london, `.l`) lines in gbx (pence/100).      byg.l",
+      "id": "src_openbb_client_rationale_243"
+    },
+    {
+      "label": "Divide every price field of a pence-denominated row set by 100.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L270",
+      "community": 0,
+      "norm_label": "divide every price field of a pence-denominated row set by 100.",
+      "id": "src_openbb_client_rationale_270"
+    },
+    {
+      "label": "Flatten an equity.fundamental.dividends dataframe into pay/forecast rows.      P",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L314",
+      "community": 0,
+      "norm_label": "flatten an equity.fundamental.dividends dataframe into pay/forecast rows.      p",
+      "id": "src_openbb_client_rationale_314"
+    },
+    {
+      "label": "Fill per-row currency from the resolved instrument currency.      The audit (pfi",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L369",
+      "community": 6,
+      "norm_label": "fill per-row currency from the resolved instrument currency.      the audit (pfi",
+      "id": "src_openbb_client_rationale_369"
+    },
+    {
+      "label": "Convert a pandas/numpy cell into a JSON-safe primitive.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L440",
+      "community": 2,
+      "norm_label": "convert a pandas/numpy cell into a json-safe primitive.",
+      "id": "src_openbb_client_rationale_440"
+    },
+    {
+      "label": "Round and return a float, or None for NaN/None/non-numeric values.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L459",
+      "community": 3,
+      "norm_label": "round and return a float, or none for nan/none/non-numeric values.",
+      "id": "src_openbb_client_rationale_459"
+    },
+    {
+      "label": "Return an int, or None for NaN/None/non-numeric values.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L470",
+      "community": 3,
+      "norm_label": "return an int, or none for nan/none/non-numeric values.",
+      "id": "src_openbb_client_rationale_470"
+    },
+    {
+      "label": "Return normalized split events and provider coverage status.      OpenBB's histo",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L489",
+      "community": 0,
+      "norm_label": "return normalized split events and provider coverage status.      openbb's histo",
+      "id": "src_openbb_client_rationale_489"
+    },
+    {
+      "label": "Return the single record from an OpenBB to_df() result.      Most OpenBB endpoin",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L543",
+      "community": 5,
+      "norm_label": "return the single record from an openbb to_df() result.      most openbb endpoin",
+      "id": "src_openbb_client_rationale_543"
+    },
+    {
+      "label": "Build one OHLCV record, or None when the bar has no usable close.      open/high",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L632",
+      "community": 3,
+      "norm_label": "build one ohlcv record, or none when the bar has no usable close.      open/high",
+      "id": "src_openbb_client_rationale_632"
+    },
+    {
+      "label": "Build OHLCV records from a frame, dropping bars with no usable close.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L656",
+      "community": 3,
+      "norm_label": "build ohlcv records from a frame, dropping bars with no usable close.",
+      "id": "src_openbb_client_rationale_656"
+    },
+    {
+      "label": "Crypto providers requiring a key are only tried when the key is set.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L696",
+      "community": 4,
+      "norm_label": "crypto providers requiring a key are only tried when the key is set.",
+      "id": "src_openbb_client_rationale_696"
+    },
+    {
+      "label": "Latest quote, derived from the last two bars.      Fetches a short window rather",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L719",
+      "community": 3,
+      "norm_label": "latest quote, derived from the last two bars.      fetches a short window rather",
+      "id": "src_openbb_client_rationale_719"
+    },
+    {
+      "label": "The one crypto-search row that is exactly ``pair``, or ``None``.      The search",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L770",
+      "community": 4,
+      "norm_label": "the one crypto-search row that is exactly ``pair``, or ``none``.      the search",
+      "id": "src_openbb_client_rationale_770"
+    },
+    {
+      "label": "Quote-derived price/currency plus the search leg's name and supply.      The bod",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L803",
+      "community": 4,
+      "norm_label": "quote-derived price/currency plus the search leg's name and supply.      the bod",
+      "id": "src_openbb_client_rationale_803"
+    },
+    {
+      "label": "Priced redemption OHLCV series for a savings-bond emission (D79 19.7).      Call",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L857",
+      "community": 12,
+      "norm_label": "priced redemption ohlcv series for a savings-bond emission (d79 19.7).      call",
+      "id": "src_openbb_client_rationale_857"
+    },
+    {
+      "label": "Current computed price for a savings-bond emission (plan 34.2).      Takes the l",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L876",
+      "community": 5,
+      "norm_label": "current computed price for a savings-bond emission (plan 34.2).      takes the l",
+      "id": "src_openbb_client_rationale_876"
+    },
+    {
+      "label": "Read a bond emission's 10-column row from Postgres (D79 21.3).      Returns ``No",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L912",
+      "community": 12,
+      "norm_label": "read a bond emission's 10-column row from postgres (d79 21.3).      returns ``no",
+      "id": "src_openbb_client_rationale_912"
+    },
+    {
+      "label": "Issue parameters for a known savings-bond emission (D79 19.7).      DB-first: re",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L944",
+      "community": 12,
+      "norm_label": "issue parameters for a known savings-bond emission (d79 19.7).      db-first: re",
+      "id": "src_openbb_client_rationale_944"
+    },
+    {
+      "label": "Profile metadata for a Catalyst corporate bond (D80 25.3).      Routed through t",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L966",
+      "community": 12,
+      "norm_label": "profile metadata for a catalyst corporate bond (d80 25.3).      routed through t",
+      "id": "src_openbb_client_rationale_966"
+    },
+    {
+      "label": "Search savings-bond emissions in Postgres (D79 21.3).      Matches every emissio",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L987",
+      "community": 4,
+      "norm_label": "search savings-bond emissions in postgres (d79 21.3).      matches every emissio",
+      "id": "src_openbb_client_rationale_987"
+    },
+    {
+      "label": "Search savings-bond emissions by symbol prefix or name substring (D79 19.7).",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1013",
+      "community": 4,
+      "norm_label": "search savings-bond emissions by symbol prefix or name substring (d79 19.7).",
+      "id": "src_openbb_client_rationale_1013"
+    },
+    {
+      "label": "Return ``{\"provider\": <name>, \"rows\": [...]}`` for the first provider that answe",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1035",
+      "community": 0,
+      "norm_label": "return ``{\"provider\": <name>, \"rows\": [...]}`` for the first provider that answe",
+      "id": "src_openbb_client_rationale_1035"
+    },
+    {
+      "label": "\u00a752.6 \u2014 merge the dividend calendar across CALENDAR_PROVIDERS.      The global d",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1068",
+      "community": 0,
+      "norm_label": "\u00a752.6 \u2014 merge the dividend calendar across calendar_providers.      the global d",
+      "id": "src_openbb_client_rationale_1068"
+    },
+    {
+      "label": "Normalize an OpenBB `symbols` cell (comma string or list) to a symbol list.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1145",
+      "community": 2,
+      "norm_label": "normalize an openbb `symbols` cell (comma string or list) to a symbol list.",
+      "id": "src_openbb_client_rationale_1145"
+    },
+    {
+      "label": "Resolve the news outlet name: prefer `publisher.name`, else the author string.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1160",
+      "community": 2,
+      "norm_label": "resolve the news outlet name: prefer `publisher.name`, else the author string.",
+      "id": "src_openbb_client_rationale_1160"
+    },
+    {
+      "label": "Company news articles, provider-fallback across COMPANY_NEWS_PROVIDERS.      Rec",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1177",
+      "community": 2,
+      "norm_label": "company news articles, provider-fallback across company_news_providers.      rec",
+      "id": "src_openbb_client_rationale_1177"
+    },
+    {
+      "label": "SEC Form 4 insider transactions (director/officer purchases & sales).",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1220",
+      "community": 0,
+      "norm_label": "sec form 4 insider transactions (director/officer purchases & sales).",
+      "id": "src_openbb_client_rationale_1220"
+    },
+    {
+      "label": "SEC Form 13F institutional holdings (filed quarterly by $100M+ AUM managers).",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1240",
+      "community": 10,
+      "norm_label": "sec form 13f institutional holdings (filed quarterly by $100m+ aum managers).",
+      "id": "src_openbb_client_rationale_1240"
+    },
+    {
+      "label": "SEC EDGAR filing index (10-K, 10-Q, 8-K, etc.) with access URLs.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1260",
+      "community": 0,
+      "norm_label": "sec edgar filing index (10-k, 10-q, 8-k, etc.) with access urls.",
+      "id": "src_openbb_client_rationale_1260"
+    },
+    {
+      "label": "Management Discussion & Analysis section from the latest SEC 10-K/10-Q (SEC-only",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1280",
+      "community": 7,
+      "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only",
+      "id": "src_openbb_client_rationale_1280"
+    },
+    {
+      "label": "Resolve a logo URL for the ticker via the D34 chain.      1. FMP keyless CDN (im",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1303",
+      "community": 10,
+      "norm_label": "resolve a logo url for the ticker via the d34 chain.      1. fmp keyless cdn (im",
+      "id": "src_openbb_client_rationale_1303"
+    },
+    {
+      "label": "The category code does not exist upstream (analizy.pl answered 404).      Distin",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1367",
+      "community": 7,
+      "norm_label": "the category code does not exist upstream (analizy.pl answered 404).      distin",
+      "id": "src_openbb_client_rationale_1367"
+    },
+    {
+      "label": "Pick the non-empty price series from an analizy.pl quotation payload.      Selec",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1378",
+      "community": 7,
+      "norm_label": "pick the non-empty price series from an analizy.pl quotation payload.      selec",
+      "id": "src_openbb_client_rationale_1378"
+    },
+    {
+      "label": "Currency declared by the source, preferring the series' own value.",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1391",
+      "community": 7,
+      "norm_label": "currency declared by the source, preferring the series' own value.",
+      "id": "src_openbb_client_rationale_1391"
+    },
+    {
+      "label": "NAV history for one Polish fund category, as [{\"date\", \"close\"}, ...].      `cod",
+      "file_type": "rationale",
+      "source_file": "openbb_client.py",
+      "source_location": "L1402",
+      "community": 7,
+      "norm_label": "nav history for one polish fund category, as [{\"date\", \"close\"}, ...].      `cod",
+      "id": "src_openbb_client_rationale_1402"
     },
     {
       "label": "Decide what a provider-walk loop does about an exception, and log it once.",
@@ -2807,7 +3185,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L195",
-      "community": 3,
+      "community": 6,
       "norm_label": "record a resolved currency in the bounded currency cache.",
       "id": "src_openbb_client_rationale_195"
     },
@@ -2816,7 +3194,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L218",
-      "community": 3,
+      "community": 6,
       "norm_label": "provider-declared currency for `ticker`, or none if it can't be determined.",
       "id": "src_openbb_client_rationale_218"
     },
@@ -2825,7 +3203,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L234",
-      "community": 0,
+      "community": 6,
       "norm_label": "yfinance quotes *pence* lse (london, `.l`) lines in gbx (pence/100).      byg.l",
       "id": "src_openbb_client_rationale_234"
     },
@@ -2852,7 +3230,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L360",
-      "community": 3,
+      "community": 6,
       "norm_label": "fill per-row currency from the resolved instrument currency.      the audit (pfi",
       "id": "src_openbb_client_rationale_360"
     },
@@ -2870,7 +3248,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L450",
-      "community": 0,
+      "community": 3,
       "norm_label": "round and return a float, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_450"
     },
@@ -2879,7 +3257,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L461",
-      "community": 5,
+      "community": 3,
       "norm_label": "return an int, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_461"
     },
@@ -2906,7 +3284,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L623",
-      "community": 5,
+      "community": 3,
       "norm_label": "build one ohlcv record, or none when the bar has no usable close.      open/high",
       "id": "src_openbb_client_rationale_623"
     },
@@ -2915,7 +3293,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L647",
-      "community": 5,
+      "community": 3,
       "norm_label": "build ohlcv records from a frame, dropping bars with no usable close.",
       "id": "src_openbb_client_rationale_647"
     },
@@ -2924,7 +3302,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L687",
-      "community": 10,
+      "community": 4,
       "norm_label": "crypto providers requiring a key are only tried when the key is set.",
       "id": "src_openbb_client_rationale_687"
     },
@@ -2933,7 +3311,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L710",
-      "community": 0,
+      "community": 3,
       "norm_label": "latest quote, derived from the last two bars.      fetches a short window rather",
       "id": "src_openbb_client_rationale_710"
     },
@@ -2960,7 +3338,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L848",
-      "community": 5,
+      "community": 3,
       "norm_label": "priced redemption ohlcv series for a savings-bond emission (d79 19.7).      call",
       "id": "src_openbb_client_rationale_848"
     },
@@ -3005,7 +3383,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L978",
-      "community": 10,
+      "community": 4,
       "norm_label": "search savings-bond emissions in postgres (d79 21.3).      matches every emissio",
       "id": "src_openbb_client_rationale_978"
     },
@@ -3014,7 +3392,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1004",
-      "community": 10,
+      "community": 4,
       "norm_label": "search savings-bond emissions by symbol prefix or name substring (d79 19.7).",
       "id": "src_openbb_client_rationale_1004"
     },
@@ -3077,7 +3455,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1231",
-      "community": 11,
+      "community": 10,
       "norm_label": "sec form 13f institutional holdings (filed quarterly by $100m+ aum managers).",
       "id": "src_openbb_client_rationale_1231"
     },
@@ -3095,7 +3473,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1271",
-      "community": 4,
+      "community": 5,
       "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only",
       "id": "src_openbb_client_rationale_1271"
     },
@@ -3104,7 +3482,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1294",
-      "community": 11,
+      "community": 10,
       "norm_label": "resolve a logo url for the ticker via the d34 chain.      1. fmp keyless cdn (im",
       "id": "src_openbb_client_rationale_1294"
     },
@@ -3113,7 +3491,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1358",
-      "community": 3,
+      "community": 7,
       "norm_label": "the category code does not exist upstream (analizy.pl answered 404).      distin",
       "id": "src_openbb_client_rationale_1358"
     },
@@ -3122,7 +3500,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1369",
-      "community": 3,
+      "community": 7,
       "norm_label": "pick the non-empty price series from an analizy.pl quotation payload.      selec",
       "id": "src_openbb_client_rationale_1369"
     },
@@ -3131,7 +3509,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1382",
-      "community": 3,
+      "community": 7,
       "norm_label": "currency declared by the source, preferring the series' own value.",
       "id": "src_openbb_client_rationale_1382"
     },
@@ -3140,7 +3518,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1393",
-      "community": 3,
+      "community": 7,
       "norm_label": "nav history for one polish fund category, as [{\"date\", \"close\"}, ...].      `cod",
       "id": "src_openbb_client_rationale_1393"
     },
@@ -3149,7 +3527,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L89",
-      "community": 7,
+      "community": 9,
       "norm_label": "jsonresponse that serializes nan/inf floats as null instead of crashing.      de",
       "id": "src_main_rationale_89"
     },
@@ -3185,7 +3563,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L196",
-      "community": 7,
+      "community": 9,
       "norm_label": "readiness \u2014 is this pod able to serve traffic usefully?      fails on redis. wit",
       "id": "src_main_rationale_196"
     },
@@ -3221,7 +3599,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L671",
-      "community": 27,
+      "community": 1,
       "norm_label": "full listed corp-bond catalogue as a tickerref csv (d80 25.3).      single serve",
       "id": "src_main_rationale_671"
     },
@@ -3239,7 +3617,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L769",
-      "community": 6,
+      "community": 8,
       "norm_label": "the analizy.pl fund-category catalogue as a tickerref csv (\u00a778 step 2).      **a",
       "id": "src_main_rationale_769"
     },
@@ -3248,7 +3626,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L805",
-      "community": 6,
+      "community": 1,
       "norm_label": "search fund categories by code or name.      the provider-side leg for funds, an",
       "id": "src_main_rationale_805"
     },
@@ -3266,7 +3644,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L427",
-      "community": 0,
+      "community": 3,
       "norm_label": "round and return a float, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_427"
     },
@@ -3275,7 +3653,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L438",
-      "community": 5,
+      "community": 3,
       "norm_label": "return an int, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_438"
     },
@@ -3293,7 +3671,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L510",
-      "community": 4,
+      "community": 5,
       "norm_label": "return the single record from an openbb to_df() result.      most openbb endpoin",
       "id": "src_openbb_client_rationale_510"
     },
@@ -3302,7 +3680,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L599",
-      "community": 5,
+      "community": 3,
       "norm_label": "build one ohlcv record, or none when the bar has no usable close.      open/high",
       "id": "src_openbb_client_rationale_599"
     },
@@ -3311,7 +3689,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L663",
-      "community": 10,
+      "community": 4,
       "norm_label": "crypto providers requiring a key are only tried when the key is set.",
       "id": "src_openbb_client_rationale_663"
     },
@@ -3320,25 +3698,16 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L686",
-      "community": 0,
+      "community": 3,
       "norm_label": "latest quote, derived from the last two bars.      fetches a short window rather",
       "id": "src_openbb_client_rationale_686"
-    },
-    {
-      "label": "The one crypto-search row that is exactly ``pair``, or ``None``.      The search",
-      "file_type": "rationale",
-      "source_file": "openbb_client.py",
-      "source_location": "L737",
-      "community": 4,
-      "norm_label": "the one crypto-search row that is exactly ``pair``, or ``none``.      the search",
-      "id": "src_openbb_client_rationale_737"
     },
     {
       "label": "Priced redemption OHLCV series for a savings-bond emission (D79 19.7).      Call",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L824",
-      "community": 5,
+      "community": 3,
       "norm_label": "priced redemption ohlcv series for a savings-bond emission (d79 19.7).      call",
       "id": "src_openbb_client_rationale_824"
     },
@@ -3383,7 +3752,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L954",
-      "community": 10,
+      "community": 4,
       "norm_label": "search savings-bond emissions in postgres (d79 21.3).      matches every emissio",
       "id": "src_openbb_client_rationale_954"
     },
@@ -3392,7 +3761,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L980",
-      "community": 10,
+      "community": 4,
       "norm_label": "search savings-bond emissions by symbol prefix or name substring (d79 19.7).",
       "id": "src_openbb_client_rationale_980"
     },
@@ -3446,7 +3815,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1207",
-      "community": 11,
+      "community": 10,
       "norm_label": "sec form 13f institutional holdings (filed quarterly by $100m+ aum managers).",
       "id": "src_openbb_client_rationale_1207"
     },
@@ -3464,7 +3833,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1247",
-      "community": 4,
+      "community": 5,
       "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only",
       "id": "src_openbb_client_rationale_1247"
     },
@@ -3473,7 +3842,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1270",
-      "community": 11,
+      "community": 10,
       "norm_label": "resolve a logo url for the ticker via the d34 chain.      1. fmp keyless cdn (im",
       "id": "src_openbb_client_rationale_1270"
     },
@@ -3482,7 +3851,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1334",
-      "community": 3,
+      "community": 7,
       "norm_label": "the category code does not exist upstream (analizy.pl answered 404).      distin",
       "id": "src_openbb_client_rationale_1334"
     },
@@ -3491,7 +3860,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1345",
-      "community": 3,
+      "community": 7,
       "norm_label": "pick the non-empty price series from an analizy.pl quotation payload.      selec",
       "id": "src_openbb_client_rationale_1345"
     },
@@ -3500,7 +3869,7 @@
       "file_type": "code",
       "source_file": "importers/bond_series.py",
       "source_location": "L146",
-      "community": 25,
+      "community": 27,
       "norm_label": "_strip_tags()",
       "id": "importers_bond_series_strip_tags"
     },
@@ -3518,7 +3887,7 @@
       "file_type": "code",
       "source_file": "importers/bond_series.py",
       "source_location": "L318",
-      "community": 16,
+      "community": 17,
       "norm_label": "parse_archive_codes()",
       "id": "importers_bond_series_parse_archive_codes"
     },
@@ -3527,7 +3896,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L138",
-      "community": 17,
+      "community": 18,
       "norm_label": "raised when obligacjeskarbowe.pl returns a non-200 for a fetch.",
       "id": "importers_bond_series_rationale_138"
     },
@@ -3536,7 +3905,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L147",
-      "community": 25,
+      "community": 27,
       "norm_label": "drop tags / entities-ish whitespace from an html fragment and normalise it.",
       "id": "importers_bond_series_rationale_147"
     },
@@ -3545,7 +3914,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L155",
-      "community": 18,
+      "community": 19,
       "norm_label": "parse a polish number (comma decimal, possible \"z\u0142\"/\"%\" suffix) as a decimal.",
       "id": "importers_bond_series_rationale_155"
     },
@@ -3554,7 +3923,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L164",
-      "community": 19,
+      "community": 20,
       "norm_label": "whole-page text with scripts/styles stripped and whitespace normalised.",
       "id": "importers_bond_series_rationale_164"
     },
@@ -3563,7 +3932,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L173",
-      "community": 22,
+      "community": 23,
       "norm_label": "parse the first ``dd.mm.yyyy`` date in a fragment (polish format).",
       "id": "importers_bond_series_rationale_173"
     },
@@ -3572,7 +3941,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L182",
-      "community": 19,
+      "community": 20,
       "norm_label": "calendar-add whole months, clamping the day to the target month's last day.",
       "id": "importers_bond_series_rationale_182"
     },
@@ -3581,7 +3950,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L196",
-      "community": 9,
+      "community": 13,
       "norm_label": "extract the ``product-details__list`` rows into a ``{label: value}`` map.      l",
       "id": "importers_bond_series_rationale_196"
     },
@@ -3590,7 +3959,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L211",
-      "community": 9,
+      "community": 13,
       "norm_label": "first value whose normalised label starts with ``prefix`` (ascii-safe).",
       "id": "importers_bond_series_rationale_211"
     },
@@ -3599,7 +3968,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L219",
-      "community": 23,
+      "community": 24,
       "norm_label": "map the \"oprocentowanie\" prose to a ``rate_rule`` value.",
       "id": "importers_bond_series_rationale_219"
     },
@@ -3608,7 +3977,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L229",
-      "community": 9,
+      "community": 13,
       "norm_label": "pull the rate/margin percentage out of the \"oprocentowanie\" prose.      * cpi-li",
       "id": "importers_bond_series_rationale_229"
     },
@@ -3617,7 +3986,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L250",
-      "community": 18,
+      "community": 19,
       "norm_label": "redemption fee ``b``: the *last* \"op\u0142ata wynosi x z\u0142\" (current schedule),     fa",
       "id": "importers_bond_series_rationale_250"
     },
@@ -3626,7 +3995,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L259",
-      "community": 9,
+      "community": 13,
       "norm_label": "parse one emission offer page into a ``bond_series`` row dict.      returns ``no",
       "id": "importers_bond_series_rationale_259"
     },
@@ -3644,7 +4013,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L319",
-      "community": 16,
+      "community": 17,
       "norm_label": "emission ``(series_code, symbol, url_id)`` triples from the ``/listy-emisyjne/``",
       "id": "importers_bond_series_rationale_319"
     },
@@ -3653,7 +4022,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L341",
-      "community": 17,
+      "community": 18,
       "norm_label": "get a page (following redirects); raise :class:`bondfetcherror` on a non-200.",
       "id": "importers_bond_series_rationale_341"
     },
@@ -3662,7 +4031,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L364",
-      "community": 8,
+      "community": 11,
       "norm_label": "route importer log lines to stdout (the summary json stays on stdout too).",
       "id": "importers_bond_series_rationale_364"
     },
@@ -3671,7 +4040,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L380",
-      "community": 16,
+      "community": 17,
       "norm_label": "fetch (and, with a db, insert) emissions for a mode; returns a summary dict.",
       "id": "importers_bond_series_rationale_380"
     },
@@ -3680,7 +4049,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L460",
-      "community": 16,
+      "community": 17,
       "norm_label": "insert emissions into ``openst.bond_series``, ignoring duplicate symbols.      e",
       "id": "importers_bond_series_rationale_460"
     },
@@ -3689,7 +4058,7 @@
       "file_type": "rationale",
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L66",
-      "community": 6,
+      "community": 8,
       "norm_label": "the snapshot is missing or unparseable \u2014 a deployment fault, not a miss.",
       "id": "importers_fund_catalogue_rationale_66"
     },
@@ -3698,7 +4067,7 @@
       "file_type": "rationale",
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L70",
-      "community": 6,
+      "community": 8,
       "norm_label": "parse the snapshot into dicts. raises catalogueunavailable if absent.      delib",
       "id": "importers_fund_catalogue_rationale_70"
     },
@@ -3707,7 +4076,7 @@
       "file_type": "rationale",
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L88",
-      "community": 6,
+      "community": 8,
       "norm_label": "render catalogue rows in the tickerref-sync csv shape (``analizy::`` keys).",
       "id": "importers_fund_catalogue_rationale_88"
     },
@@ -3716,7 +4085,7 @@
       "file_type": "rationale",
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L120",
-      "community": 6,
+      "community": 8,
       "norm_label": "``ing01w`` -> ``ing01``; ``ing01`` -> ``ing01`` (already a fund).      trailing",
       "id": "importers_fund_catalogue_rationale_120"
     },
@@ -3725,7 +4094,7 @@
       "file_type": "rationale",
       "source_file": "importers/fund_catalogue.py",
       "source_location": "L131",
-      "community": 6,
+      "community": 8,
       "norm_label": "case-insensitive match on code, alias or name. empty query -> [].      substring",
       "id": "importers_fund_catalogue_rationale_131"
     },
@@ -3761,7 +4130,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L194",
-      "community": 3,
+      "community": 6,
       "norm_label": "record a resolved currency in the bounded currency cache.",
       "id": "src_openbb_client_rationale_194"
     },
@@ -3770,7 +4139,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L203",
-      "community": 3,
+      "community": 6,
       "norm_label": "true for pence-denominated currency labels.      openbb/yfinance labels lse penc",
       "id": "src_openbb_client_rationale_203"
     },
@@ -3779,7 +4148,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L217",
-      "community": 3,
+      "community": 6,
       "norm_label": "provider-declared currency for `ticker`, or none if it can't be determined.",
       "id": "src_openbb_client_rationale_217"
     },
@@ -3788,7 +4157,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L233",
-      "community": 0,
+      "community": 6,
       "norm_label": "yfinance quotes *pence* lse (london, `.l`) lines in gbx (pence/100).      byg.l",
       "id": "src_openbb_client_rationale_233"
     },
@@ -3824,7 +4193,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L426",
-      "community": 0,
+      "community": 3,
       "norm_label": "round and return a float, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_426"
     },
@@ -3833,7 +4202,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L437",
-      "community": 5,
+      "community": 3,
       "norm_label": "return an int, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_437"
     },
@@ -3842,7 +4211,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L456",
-      "community": 4,
+      "community": 5,
       "norm_label": "return the single record from an openbb to_df() result.      most openbb endpoin",
       "id": "src_openbb_client_rationale_456"
     },
@@ -3851,7 +4220,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L545",
-      "community": 5,
+      "community": 3,
       "norm_label": "build one ohlcv record, or none when the bar has no usable close.      open/high",
       "id": "src_openbb_client_rationale_545"
     },
@@ -3860,7 +4229,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L569",
-      "community": 5,
+      "community": 3,
       "norm_label": "build ohlcv records from a frame, dropping bars with no usable close.",
       "id": "src_openbb_client_rationale_569"
     },
@@ -3869,7 +4238,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L609",
-      "community": 10,
+      "community": 4,
       "norm_label": "crypto providers requiring a key are only tried when the key is set.",
       "id": "src_openbb_client_rationale_609"
     },
@@ -3914,7 +4283,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L900",
-      "community": 10,
+      "community": 4,
       "norm_label": "search savings-bond emissions in postgres (d79 21.3).      matches every emissio",
       "id": "src_openbb_client_rationale_900"
     },
@@ -3923,7 +4292,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L926",
-      "community": 10,
+      "community": 4,
       "norm_label": "search savings-bond emissions by symbol prefix or name substring (d79 19.7).",
       "id": "src_openbb_client_rationale_926"
     },
@@ -3986,7 +4355,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1153",
-      "community": 11,
+      "community": 10,
       "norm_label": "sec form 13f institutional holdings (filed quarterly by $100m+ aum managers).",
       "id": "src_openbb_client_rationale_1153"
     },
@@ -4004,7 +4373,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1193",
-      "community": 4,
+      "community": 5,
       "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only",
       "id": "src_openbb_client_rationale_1193"
     },
@@ -4013,7 +4382,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1216",
-      "community": 11,
+      "community": 10,
       "norm_label": "resolve a logo url for the ticker via the d34 chain.      1. fmp keyless cdn (im",
       "id": "src_openbb_client_rationale_1216"
     },
@@ -4022,7 +4391,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1291",
-      "community": 3,
+      "community": 7,
       "norm_label": "pick the non-empty price series from an analizy.pl quotation payload.      selec",
       "id": "src_openbb_client_rationale_1291"
     },
@@ -4031,7 +4400,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1304",
-      "community": 3,
+      "community": 7,
       "norm_label": "currency declared by the source, preferring the series' own value.",
       "id": "src_openbb_client_rationale_1304"
     },
@@ -4040,7 +4409,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L1315",
-      "community": 3,
+      "community": 7,
       "norm_label": "nav history for one polish fund category, as [{\"date\", \"close\"}, ...].      `cod",
       "id": "src_openbb_client_rationale_1315"
     },
@@ -4049,7 +4418,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L88",
-      "community": 7,
+      "community": 9,
       "norm_label": "jsonresponse that serializes nan/inf floats as null instead of crashing.      de",
       "id": "src_main_rationale_88"
     },
@@ -4085,7 +4454,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L195",
-      "community": 7,
+      "community": 9,
       "norm_label": "readiness \u2014 is this pod able to serve traffic usefully?      fails on redis. wit",
       "id": "src_main_rationale_195"
     },
@@ -4130,7 +4499,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L661",
-      "community": 27,
+      "community": 1,
       "norm_label": "full listed corp-bond catalogue as a tickerref csv (d80 25.3).      single serve",
       "id": "src_main_rationale_661"
     },
@@ -4148,7 +4517,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L759",
-      "community": 6,
+      "community": 8,
       "norm_label": "the analizy.pl fund-category catalogue as a tickerref csv (\u00a778 step 2).      **a",
       "id": "src_main_rationale_759"
     },
@@ -4157,7 +4526,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L795",
-      "community": 6,
+      "community": 1,
       "norm_label": "search fund categories by code or name.      the provider-side leg for funds, an",
       "id": "src_main_rationale_795"
     },
@@ -4184,7 +4553,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L245",
-      "community": 0,
+      "community": 3,
       "norm_label": "round and return a float, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_245"
     },
@@ -4193,7 +4562,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L256",
-      "community": 5,
+      "community": 3,
       "norm_label": "return an int, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_256"
     },
@@ -4202,7 +4571,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L275",
-      "community": 4,
+      "community": 5,
       "norm_label": "return the single record from an openbb to_df() result.      most openbb endpoin",
       "id": "src_openbb_client_rationale_275"
     },
@@ -4211,7 +4580,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L414",
-      "community": 10,
+      "community": 4,
       "norm_label": "crypto providers requiring a key are only tried when the key is set.",
       "id": "src_openbb_client_rationale_414"
     },
@@ -4229,7 +4598,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L551",
-      "community": 5,
+      "community": 3,
       "norm_label": "priced redemption ohlcv series for a savings-bond emission (d79 19.7).      call",
       "id": "src_openbb_client_rationale_551"
     },
@@ -4256,7 +4625,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L637",
-      "community": 10,
+      "community": 4,
       "norm_label": "search savings-bond emissions in postgres (d79 21.3).      matches every emissio",
       "id": "src_openbb_client_rationale_637"
     },
@@ -4301,7 +4670,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L865",
-      "community": 11,
+      "community": 10,
       "norm_label": "sec form 13f institutional holdings (filed quarterly by $100m+ aum managers).",
       "id": "src_openbb_client_rationale_865"
     },
@@ -4315,20 +4684,11 @@
       "id": "src_openbb_client_rationale_891"
     },
     {
-      "label": "Management Discussion & Analysis section from the latest SEC 10-K/10-Q (SEC-only",
-      "file_type": "rationale",
-      "source_file": "openbb_client.py",
-      "source_location": "L917",
-      "community": 4,
-      "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only",
-      "id": "src_openbb_client_rationale_917"
-    },
-    {
       "label": "Resolve a logo URL for the ticker via the D34 chain.      1. FMP keyless CDN (im",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L946",
-      "community": 11,
+      "community": 10,
       "norm_label": "resolve a logo url for the ticker via the d34 chain.      1. fmp keyless cdn (im",
       "id": "src_openbb_client_rationale_946"
     },
@@ -4337,7 +4697,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L71",
-      "community": 7,
+      "community": 9,
       "norm_label": "jsonresponse that serializes nan/inf floats as null instead of crashing.",
       "id": "src_main_rationale_71"
     },
@@ -4364,7 +4724,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L128",
-      "community": 17,
+      "community": 18,
       "norm_label": "raised when obligacjeskarbowe.pl returns a non-200 for a fetch.",
       "id": "importers_bond_series_rationale_128"
     },
@@ -4373,7 +4733,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L137",
-      "community": 25,
+      "community": 27,
       "norm_label": "drop tags / entities-ish whitespace from an html fragment and normalise it.",
       "id": "importers_bond_series_rationale_137"
     },
@@ -4382,7 +4742,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L145",
-      "community": 22,
+      "community": 23,
       "norm_label": "parse a polish number (comma decimal, possible \"z\u0142\"/\"%\" suffix) as a decimal.",
       "id": "importers_bond_series_rationale_145"
     },
@@ -4391,7 +4751,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L154",
-      "community": 19,
+      "community": 20,
       "norm_label": "whole-page text with scripts/styles stripped and whitespace normalised.",
       "id": "importers_bond_series_rationale_154"
     },
@@ -4400,7 +4760,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L163",
-      "community": 22,
+      "community": 23,
       "norm_label": "parse the first ``dd.mm.yyyy`` date in a fragment (polish format).",
       "id": "importers_bond_series_rationale_163"
     },
@@ -4409,7 +4769,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L172",
-      "community": 19,
+      "community": 20,
       "norm_label": "calendar-add whole months, clamping the day to the target month's last day.",
       "id": "importers_bond_series_rationale_172"
     },
@@ -4418,7 +4778,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L186",
-      "community": 9,
+      "community": 13,
       "norm_label": "extract the ``product-details__list`` rows into a ``{label: value}`` map.      l",
       "id": "importers_bond_series_rationale_186"
     },
@@ -4427,7 +4787,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L201",
-      "community": 9,
+      "community": 13,
       "norm_label": "first value whose normalised label starts with ``prefix`` (ascii-safe).",
       "id": "importers_bond_series_rationale_201"
     },
@@ -4436,7 +4796,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L209",
-      "community": 23,
+      "community": 24,
       "norm_label": "map the \"oprocentowanie\" prose to a ``rate_rule`` value.",
       "id": "importers_bond_series_rationale_209"
     },
@@ -4445,7 +4805,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L240",
-      "community": 18,
+      "community": 19,
       "norm_label": "redemption fee ``b``: the *last* \"op\u0142ata wynosi x z\u0142\" (current schedule),     fa",
       "id": "importers_bond_series_rationale_240"
     },
@@ -4463,7 +4823,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L309",
-      "community": 16,
+      "community": 17,
       "norm_label": "emission ``(series_code, symbol, url_id)`` triples from the ``/listy-emisyjne/``",
       "id": "importers_bond_series_rationale_309"
     },
@@ -4472,7 +4832,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L331",
-      "community": 17,
+      "community": 18,
       "norm_label": "get a page (following redirects); raise :class:`bondfetcherror` on a non-200.",
       "id": "importers_bond_series_rationale_331"
     },
@@ -4481,7 +4841,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L354",
-      "community": 16,
+      "community": 17,
       "norm_label": "fetch (and, with a db, insert) emissions for a mode; returns a summary dict.",
       "id": "importers_bond_series_rationale_354"
     },
@@ -4490,7 +4850,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L402",
-      "community": 16,
+      "community": 17,
       "norm_label": "insert emissions into ``openst.bond_series``, ignoring duplicate symbols.      e",
       "id": "importers_bond_series_rationale_402"
     },
@@ -4499,7 +4859,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L125",
-      "community": 17,
+      "community": 18,
       "norm_label": "raised when obligacjeskarbowe.pl returns a non-200 for a fetch.",
       "id": "importers_bond_series_rationale_125"
     },
@@ -4508,7 +4868,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L134",
-      "community": 25,
+      "community": 27,
       "norm_label": "drop tags / entities-ish whitespace from an html fragment and normalise it.",
       "id": "importers_bond_series_rationale_134"
     },
@@ -4517,7 +4877,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L142",
-      "community": 18,
+      "community": 19,
       "norm_label": "parse a polish number (comma decimal, possible \"z\u0142\"/\"%\" suffix) as a decimal.",
       "id": "importers_bond_series_rationale_142"
     },
@@ -4526,7 +4886,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L151",
-      "community": 19,
+      "community": 20,
       "norm_label": "whole-page text with scripts/styles stripped and whitespace normalised.",
       "id": "importers_bond_series_rationale_151"
     },
@@ -4535,7 +4895,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L160",
-      "community": 22,
+      "community": 23,
       "norm_label": "parse the first ``dd.mm.yyyy`` date in a fragment (polish format).",
       "id": "importers_bond_series_rationale_160"
     },
@@ -4544,7 +4904,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L169",
-      "community": 19,
+      "community": 20,
       "norm_label": "calendar-add whole months, clamping the day to the target month's last day.",
       "id": "importers_bond_series_rationale_169"
     },
@@ -4553,7 +4913,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L183",
-      "community": 9,
+      "community": 13,
       "norm_label": "extract the ``product-details__list`` rows into a ``{label: value}`` map.      l",
       "id": "importers_bond_series_rationale_183"
     },
@@ -4562,7 +4922,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L206",
-      "community": 23,
+      "community": 24,
       "norm_label": "map the \"oprocentowanie\" prose to a ``rate_rule`` value.",
       "id": "importers_bond_series_rationale_206"
     },
@@ -4571,7 +4931,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L216",
-      "community": 9,
+      "community": 13,
       "norm_label": "pull the rate/margin percentage out of the \"oprocentowanie\" prose.      * cpi-li",
       "id": "importers_bond_series_rationale_216"
     },
@@ -4580,7 +4940,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L237",
-      "community": 18,
+      "community": 19,
       "norm_label": "redemption fee ``b``: the *last* \"op\u0142ata wynosi x z\u0142\" (current schedule),     fa",
       "id": "importers_bond_series_rationale_237"
     },
@@ -4589,7 +4949,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L246",
-      "community": 9,
+      "community": 13,
       "norm_label": "parse one emission offer page into a ``bond_series`` row dict.      returns ``no",
       "id": "importers_bond_series_rationale_246"
     },
@@ -4607,7 +4967,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L306",
-      "community": 16,
+      "community": 17,
       "norm_label": "emission ``(series_code, symbol)`` pairs from the ``/listy-emisyjne/`` selector.",
       "id": "importers_bond_series_rationale_306"
     },
@@ -4616,7 +4976,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L322",
-      "community": 17,
+      "community": 18,
       "norm_label": "get a page (following redirects); raise :class:`bondfetcherror` on a non-200.",
       "id": "importers_bond_series_rationale_322"
     },
@@ -4625,7 +4985,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L345",
-      "community": 16,
+      "community": 17,
       "norm_label": "fetch (and, with a db, insert) emissions for a mode; returns a summary dict.",
       "id": "importers_bond_series_rationale_345"
     },
@@ -4634,7 +4994,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L391",
-      "community": 16,
+      "community": 17,
       "norm_label": "insert emissions into ``openst.bond_series``, ignoring duplicate symbols.      e",
       "id": "importers_bond_series_rationale_391"
     },
@@ -4661,7 +5021,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L254",
-      "community": 5,
+      "community": 3,
       "norm_label": "return an int, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_254"
     },
@@ -4670,7 +5030,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L273",
-      "community": 4,
+      "community": 5,
       "norm_label": "return the single record from an openbb to_df() result.      most openbb endpoin",
       "id": "src_openbb_client_rationale_273"
     },
@@ -4679,7 +5039,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L412",
-      "community": 10,
+      "community": 4,
       "norm_label": "crypto providers requiring a key are only tried when the key is set.",
       "id": "src_openbb_client_rationale_412"
     },
@@ -4688,7 +5048,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L549",
-      "community": 5,
+      "community": 3,
       "norm_label": "priced redemption ohlcv series for a savings-bond emission (d79 19.7).      call",
       "id": "src_openbb_client_rationale_549"
     },
@@ -4706,7 +5066,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L598",
-      "community": 10,
+      "community": 4,
       "norm_label": "search savings-bond emissions by symbol prefix or name substring (d79 19.7).",
       "id": "src_openbb_client_rationale_598"
     },
@@ -4751,7 +5111,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L795",
-      "community": 11,
+      "community": 10,
       "norm_label": "sec form 13f institutional holdings (filed quarterly by $100m+ aum managers).",
       "id": "src_openbb_client_rationale_795"
     },
@@ -4769,7 +5129,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L847",
-      "community": 4,
+      "community": 5,
       "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only",
       "id": "src_openbb_client_rationale_847"
     },
@@ -4805,7 +5165,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L724",
-      "community": 11,
+      "community": 10,
       "norm_label": "sec form 13f institutional holdings (filed quarterly by $100m+ aum managers).",
       "id": "src_openbb_client_rationale_724"
     },
@@ -4823,7 +5183,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L776",
-      "community": 4,
+      "community": 5,
       "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only",
       "id": "src_openbb_client_rationale_776"
     },
@@ -4832,7 +5192,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L805",
-      "community": 11,
+      "community": 10,
       "norm_label": "resolve a logo url for the ticker via the d34 chain.      1. fmp keyless cdn (im",
       "id": "src_openbb_client_rationale_805"
     },
@@ -4841,7 +5201,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L68",
-      "community": 7,
+      "community": 9,
       "norm_label": "jsonresponse that serializes nan/inf floats as null instead of crashing.",
       "id": "src_main_rationale_68"
     },
@@ -4868,7 +5228,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L110",
-      "community": 17,
+      "community": 18,
       "norm_label": "raised when obligacjeskarbowe.pl returns a non-200 for a fetch.",
       "id": "importers_bond_series_rationale_110"
     },
@@ -4877,7 +5237,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L119",
-      "community": 25,
+      "community": 27,
       "norm_label": "drop tags / entities-ish whitespace from an html fragment and normalise it.",
       "id": "importers_bond_series_rationale_119"
     },
@@ -4886,7 +5246,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L127",
-      "community": 18,
+      "community": 19,
       "norm_label": "parse a polish number (comma decimal, possible \"z\u0142\"/\"%\" suffix) as a decimal.",
       "id": "importers_bond_series_rationale_127"
     },
@@ -4895,7 +5255,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L136",
-      "community": 19,
+      "community": 20,
       "norm_label": "whole-page text with scripts/styles stripped and whitespace normalised.",
       "id": "importers_bond_series_rationale_136"
     },
@@ -4904,7 +5264,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L168",
-      "community": 9,
+      "community": 13,
       "norm_label": "extract the ``product-details__list`` rows into a ``{label: value}`` map.      l",
       "id": "importers_bond_series_rationale_168"
     },
@@ -4913,7 +5273,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L191",
-      "community": 23,
+      "community": 24,
       "norm_label": "map the \"oprocentowanie\" prose to a ``rate_rule`` value.",
       "id": "importers_bond_series_rationale_191"
     },
@@ -4922,7 +5282,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L222",
-      "community": 18,
+      "community": 19,
       "norm_label": "redemption fee ``b``: the *last* \"op\u0142ata wynosi x z\u0142\" (current schedule),     fa",
       "id": "importers_bond_series_rationale_222"
     },
@@ -4940,7 +5300,7 @@
       "file_type": "rationale",
       "source_file": "importers/bond_series.py",
       "source_location": "L296",
-      "community": 17,
+      "community": 18,
       "norm_label": "get a page (following redirects); raise :class:`bondfetcherror` on a non-200.",
       "id": "importers_bond_series_rationale_296"
     },
@@ -4985,7 +5345,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L714",
-      "community": 11,
+      "community": 10,
       "norm_label": "sec form 13f institutional holdings (filed quarterly by $100m+ aum managers).",
       "id": "src_openbb_client_rationale_714"
     },
@@ -5003,7 +5363,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L766",
-      "community": 4,
+      "community": 5,
       "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only",
       "id": "src_openbb_client_rationale_766"
     },
@@ -5012,7 +5372,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L64",
-      "community": 7,
+      "community": 9,
       "norm_label": "jsonresponse that serializes nan/inf floats as null instead of crashing.",
       "id": "src_main_rationale_64"
     },
@@ -5048,7 +5408,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L239",
-      "community": 0,
+      "community": 3,
       "norm_label": "round and return a float, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_239"
     },
@@ -5057,7 +5417,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L250",
-      "community": 5,
+      "community": 3,
       "norm_label": "return an int, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_250"
     },
@@ -5066,7 +5426,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L269",
-      "community": 4,
+      "community": 5,
       "norm_label": "return the single record from an openbb to_df() result.      most openbb endpoin",
       "id": "src_openbb_client_rationale_269"
     },
@@ -5111,7 +5471,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L635",
-      "community": 4,
+      "community": 5,
       "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only",
       "id": "src_openbb_client_rationale_635"
     },
@@ -5120,7 +5480,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L664",
-      "community": 11,
+      "community": 10,
       "norm_label": "resolve a logo url for the ticker via the d34 chain.      1. fmp keyless cdn (im",
       "id": "src_openbb_client_rationale_664"
     },
@@ -5129,7 +5489,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L50",
-      "community": 7,
+      "community": 9,
       "norm_label": "jsonresponse that serializes nan/inf floats as null instead of crashing.",
       "id": "src_main_rationale_50"
     },
@@ -5161,31 +5521,13 @@
       "id": "src_openbb_client_rationale_219"
     },
     {
-      "label": "Round and return a float, or None for NaN/None/non-numeric values.",
-      "file_type": "rationale",
-      "source_file": "openbb_client.py",
-      "source_location": "L238",
-      "community": 0,
-      "norm_label": "round and return a float, or none for nan/none/non-numeric values.",
-      "id": "src_openbb_client_rationale_238"
-    },
-    {
       "label": "Return an int, or None for NaN/None/non-numeric values.",
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L249",
-      "community": 5,
+      "community": 3,
       "norm_label": "return an int, or none for nan/none/non-numeric values.",
       "id": "src_openbb_client_rationale_249"
-    },
-    {
-      "label": "Return the single record from an OpenBB to_df() result.      Most OpenBB endpoin",
-      "file_type": "rationale",
-      "source_file": "openbb_client.py",
-      "source_location": "L268",
-      "community": 4,
-      "norm_label": "return the single record from an openbb to_df() result.      most openbb endpoin",
-      "id": "src_openbb_client_rationale_268"
     },
     {
       "label": "SEC Form 4 insider transactions (director/officer purchases & sales).",
@@ -5201,7 +5543,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L501",
-      "community": 11,
+      "community": 10,
       "norm_label": "sec form 13f institutional holdings (filed quarterly by $100m+ aum managers).",
       "id": "src_openbb_client_rationale_501"
     },
@@ -5219,7 +5561,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L553",
-      "community": 4,
+      "community": 5,
       "norm_label": "management discussion & analysis section from the latest sec 10-k/10-q (sec-only",
       "id": "src_openbb_client_rationale_553"
     },
@@ -5228,7 +5570,7 @@
       "file_type": "rationale",
       "source_file": "openbb_client.py",
       "source_location": "L582",
-      "community": 11,
+      "community": 10,
       "norm_label": "resolve a logo url for the ticker via the d34 chain.      1. fmp keyless cdn (im",
       "id": "src_openbb_client_rationale_582"
     },
@@ -5237,7 +5579,7 @@
       "file_type": "rationale",
       "source_file": "main.py",
       "source_location": "L49",
-      "community": 7,
+      "community": 9,
       "norm_label": "jsonresponse that serializes nan/inf floats as null instead of crashing.",
       "id": "src_main_rationale_49"
     },
@@ -5328,6 +5670,16 @@
       "confidence_score": 1.0,
       "source": "openbb_client_py",
       "target": "src_openbb_client_is_invalid_ticker"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "source": "openbb_client_py",
+      "target": "src_openbb_client_is_premium_symbol_error",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -6395,6 +6747,28 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
+      "source_location": "L131",
+      "weight": 1.0,
+      "source": "src_openbb_client_classify",
+      "target": "src_openbb_client_is_premium_symbol_error",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L564",
+      "weight": 1.0,
+      "source": "src_openbb_client_get_historical_splits",
+      "target": "src_openbb_client_is_premium_symbol_error",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
       "source_location": "L103",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -7075,11 +7449,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L103",
+      "source_location": "L122",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_103",
+      "source": "src_openbb_client_rationale_122",
       "target": "src_openbb_client_classify",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_103",
+      "target": "src_openbb_client_classify"
     },
     {
       "relation": "rationale_for",
@@ -7116,11 +7500,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L123",
+      "source_location": "L148",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_123",
+      "source": "src_openbb_client_rationale_148",
       "target": "src_openbb_client_check_pays_dividend",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_123",
+      "target": "src_openbb_client_check_pays_dividend"
     },
     {
       "relation": "rationale_for",
@@ -7250,11 +7644,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L204",
+      "source_location": "L229",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_204",
+      "source": "src_openbb_client_rationale_229",
       "target": "src_openbb_client_remember_symbol_currency",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L204",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_204",
+      "target": "src_openbb_client_remember_symbol_currency"
     },
     {
       "relation": "rationale_for",
@@ -7291,11 +7695,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L213",
+      "source_location": "L238",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_213",
+      "source": "src_openbb_client_rationale_238",
       "target": "src_openbb_client_is_pence_currency",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L213",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_213",
+      "target": "src_openbb_client_is_pence_currency"
     },
     {
       "relation": "rationale_for",
@@ -7354,11 +7768,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L227",
+      "source_location": "L252",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_227",
+      "source": "src_openbb_client_rationale_252",
       "target": "src_openbb_client_symbol_currency",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L227",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_227",
+      "target": "src_openbb_client_symbol_currency"
     },
     {
       "relation": "rationale_for",
@@ -7406,11 +7830,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L243",
+      "source_location": "L268",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_243",
+      "source": "src_openbb_client_rationale_268",
       "target": "src_openbb_client_needs_gbx_normalization",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L243",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_243",
+      "target": "src_openbb_client_needs_gbx_normalization"
     },
     {
       "relation": "rationale_for",
@@ -7458,11 +7892,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L270",
+      "source_location": "L295",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_270",
+      "source": "src_openbb_client_rationale_295",
       "target": "src_openbb_client_gbx_to_gbp",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L270",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_270",
+      "target": "src_openbb_client_gbx_to_gbp"
     },
     {
       "relation": "rationale_for",
@@ -7554,11 +7998,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L314",
+      "source_location": "L339",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_314",
+      "source": "src_openbb_client_rationale_339",
       "target": "src_openbb_client_normalise_dividend_df",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L314",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_314",
+      "target": "src_openbb_client_normalise_dividend_df"
     },
     {
       "relation": "rationale_for",
@@ -7595,11 +8049,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L369",
+      "source_location": "L394",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_369",
+      "source": "src_openbb_client_rationale_394",
       "target": "src_openbb_client_attach_dividend_currency",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L369",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_369",
+      "target": "src_openbb_client_attach_dividend_currency"
     },
     {
       "relation": "rationale_for",
@@ -7758,11 +8222,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L440",
+      "source_location": "L465",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_440",
+      "source": "src_openbb_client_rationale_465",
       "target": "src_openbb_client_plain",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L440",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_440",
+      "target": "src_openbb_client_plain"
     },
     {
       "relation": "rationale_for",
@@ -7891,11 +8365,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L459",
+      "source_location": "L484",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_459",
+      "source": "src_openbb_client_rationale_484",
       "target": "src_openbb_client_safe_float",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L459",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_459",
+      "target": "src_openbb_client_safe_float"
     },
     {
       "relation": "rationale_for",
@@ -8026,11 +8510,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L470",
+      "source_location": "L495",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_470",
+      "source": "src_openbb_client_rationale_495",
       "target": "src_openbb_client_safe_int",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L470",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_470",
+      "target": "src_openbb_client_safe_int"
     },
     {
       "relation": "rationale_for",
@@ -8315,9 +8809,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L489",
+      "source_location": "L514",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_489",
+      "source": "src_openbb_client_rationale_514",
       "target": "src_openbb_client_get_historical_splits",
       "confidence_score": 1.0
     },
@@ -8330,6 +8824,16 @@
       "source_location": "L377",
       "weight": 1.0,
       "source": "src_main_equity_splits",
+      "target": "src_openbb_client_get_historical_splits"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L489",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_489",
       "target": "src_openbb_client_get_historical_splits"
     },
     {
@@ -8367,11 +8871,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L543",
+      "source_location": "L584",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_543",
+      "source": "src_openbb_client_rationale_584",
       "target": "src_openbb_client_df_single_long_records",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L543",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_543",
+      "target": "src_openbb_client_df_single_long_records"
     },
     {
       "relation": "rationale_for",
@@ -8546,11 +9060,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L632",
+      "source_location": "L673",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_632",
+      "source": "src_openbb_client_rationale_673",
       "target": "src_openbb_client_ohlcv_row",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L632",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_632",
+      "target": "src_openbb_client_ohlcv_row"
     },
     {
       "relation": "rationale_for",
@@ -8630,11 +9154,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L656",
+      "source_location": "L697",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_656",
+      "source": "src_openbb_client_rationale_697",
       "target": "src_openbb_client_ohlcv_rows",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L656",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_656",
+      "target": "src_openbb_client_ohlcv_rows"
     },
     {
       "relation": "rationale_for",
@@ -8714,11 +9248,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L696",
+      "source_location": "L737",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_696",
+      "source": "src_openbb_client_rationale_737",
       "target": "src_openbb_client_provider_has_key",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L696",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_696",
+      "target": "src_openbb_client_provider_has_key"
     },
     {
       "relation": "rationale_for",
@@ -8796,9 +9340,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L719",
+      "source_location": "L760",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_719",
+      "source": "src_openbb_client_rationale_760",
       "target": "src_openbb_client_get_crypto_quote",
       "confidence_score": 1.0
     },
@@ -8811,6 +9355,16 @@
       "source_location": "L301",
       "weight": 1.0,
       "source": "src_main_crypto_quote",
+      "target": "src_openbb_client_get_crypto_quote"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L719",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_719",
       "target": "src_openbb_client_get_crypto_quote"
     },
     {
@@ -8858,11 +9412,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L770",
+      "source_location": "L811",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_770",
+      "source": "src_openbb_client_rationale_811",
       "target": "src_openbb_client_crypto_search_row",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L770",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_770",
+      "target": "src_openbb_client_crypto_search_row"
     },
     {
       "relation": "rationale_for",
@@ -8898,9 +9462,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L803",
+      "source_location": "L844",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_803",
+      "source": "src_openbb_client_rationale_844",
       "target": "src_openbb_client_get_crypto_profile",
       "confidence_score": 1.0
     },
@@ -8913,6 +9477,16 @@
       "source_location": "L346",
       "weight": 1.0,
       "source": "src_main_crypto_profile",
+      "target": "src_openbb_client_get_crypto_profile"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L803",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_803",
       "target": "src_openbb_client_get_crypto_profile"
     },
     {
@@ -8980,9 +9554,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L857",
+      "source_location": "L898",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_857",
+      "source": "src_openbb_client_rationale_898",
       "target": "src_openbb_client_get_bond_ohlcv",
       "confidence_score": 1.0
     },
@@ -8995,6 +9569,16 @@
       "source_location": "L517",
       "weight": 1.0,
       "source": "src_main_fixedincome_ohlcv",
+      "target": "src_openbb_client_get_bond_ohlcv"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L857",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_857",
       "target": "src_openbb_client_get_bond_ohlcv"
     },
     {
@@ -9051,9 +9635,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L876",
+      "source_location": "L917",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_876",
+      "source": "src_openbb_client_rationale_917",
       "target": "src_openbb_client_get_bond_quote",
       "confidence_score": 1.0
     },
@@ -9066,6 +9650,16 @@
       "source_location": "L636",
       "weight": 1.0,
       "source": "src_main_fixedincome_quote",
+      "target": "src_openbb_client_get_bond_quote"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L876",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_876",
       "target": "src_openbb_client_get_bond_quote"
     },
     {
@@ -9113,11 +9707,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L912",
+      "source_location": "L953",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_912",
+      "source": "src_openbb_client_rationale_953",
       "target": "src_openbb_client_bond_profile_from_db",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L912",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_912",
+      "target": "src_openbb_client_bond_profile_from_db"
     },
     {
       "relation": "rationale_for",
@@ -9163,9 +9767,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L944",
+      "source_location": "L985",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_944",
+      "source": "src_openbb_client_rationale_985",
       "target": "src_openbb_client_get_bond_profile",
       "confidence_score": 1.0
     },
@@ -9178,6 +9782,16 @@
       "source_location": "L526",
       "weight": 1.0,
       "source": "src_main_fixedincome_profile",
+      "target": "src_openbb_client_get_bond_profile"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L944",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_944",
       "target": "src_openbb_client_get_bond_profile"
     },
     {
@@ -9234,9 +9848,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L966",
+      "source_location": "L1007",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_966",
+      "source": "src_openbb_client_rationale_1007",
       "target": "src_openbb_client_get_corp_bond_profile",
       "confidence_score": 1.0
     },
@@ -9249,6 +9863,16 @@
       "source_location": "L654",
       "weight": 1.0,
       "source": "src_main_corp_bond_profile",
+      "target": "src_openbb_client_get_corp_bond_profile"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L966",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_966",
       "target": "src_openbb_client_get_corp_bond_profile"
     },
     {
@@ -9296,11 +9920,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L987",
+      "source_location": "L1028",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_987",
+      "source": "src_openbb_client_rationale_1028",
       "target": "src_openbb_client_bond_search_from_db",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L987",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_987",
+      "target": "src_openbb_client_bond_search_from_db"
     },
     {
       "relation": "rationale_for",
@@ -9346,11 +9980,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1013",
+      "source_location": "L1054",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1013",
+      "source": "src_openbb_client_rationale_1054",
       "target": "src_openbb_client_search_bonds",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1013",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1013",
+      "target": "src_openbb_client_search_bonds"
     },
     {
       "relation": "rationale_for",
@@ -9406,11 +10050,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1035",
+      "source_location": "L1076",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1035",
+      "source": "src_openbb_client_rationale_1076",
       "target": "src_openbb_client_get_fundamentals",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1035",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1035",
+      "target": "src_openbb_client_get_fundamentals"
     },
     {
       "relation": "rationale_for",
@@ -9457,9 +10111,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1068",
+      "source_location": "L1109",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1068",
+      "source": "src_openbb_client_rationale_1109",
       "target": "src_openbb_client_merged_dividend_calendar",
       "confidence_score": 1.0
     },
@@ -9473,6 +10127,16 @@
       "weight": 1.0,
       "source": "src_openbb_client_merged_dividend_calendar",
       "target": "src_cache_rediscache_set"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1068",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1068",
+      "target": "src_openbb_client_merged_dividend_calendar"
     },
     {
       "relation": "rationale_for",
@@ -9519,11 +10183,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1145",
+      "source_location": "L1186",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1145",
+      "source": "src_openbb_client_rationale_1186",
       "target": "src_openbb_client_split_symbols",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1145",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1145",
+      "target": "src_openbb_client_split_symbols"
     },
     {
       "relation": "rationale_for",
@@ -9620,11 +10294,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1160",
+      "source_location": "L1201",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1160",
+      "source": "src_openbb_client_rationale_1201",
       "target": "src_openbb_client_news_source",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1160",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1160",
+      "target": "src_openbb_client_news_source"
     },
     {
       "relation": "rationale_for",
@@ -9710,11 +10394,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1177",
+      "source_location": "L1218",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1177",
+      "source": "src_openbb_client_rationale_1218",
       "target": "src_openbb_client_get_company_news",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1177",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1177",
+      "target": "src_openbb_client_get_company_news"
     },
     {
       "relation": "rationale_for",
@@ -9800,11 +10494,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1220",
+      "source_location": "L1261",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1220",
+      "source": "src_openbb_client_rationale_1261",
       "target": "src_openbb_client_get_insider_trading",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1220",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1220",
+      "target": "src_openbb_client_get_insider_trading"
     },
     {
       "relation": "rationale_for",
@@ -9900,11 +10604,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1240",
+      "source_location": "L1281",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1240",
+      "source": "src_openbb_client_rationale_1281",
       "target": "src_openbb_client_get_institutional_ownership",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1240",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1240",
+      "target": "src_openbb_client_get_institutional_ownership"
     },
     {
       "relation": "rationale_for",
@@ -10000,11 +10714,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1260",
+      "source_location": "L1301",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1260",
+      "source": "src_openbb_client_rationale_1301",
       "target": "src_openbb_client_get_filings",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1260",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1260",
+      "target": "src_openbb_client_get_filings"
     },
     {
       "relation": "rationale_for",
@@ -10100,11 +10824,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1280",
+      "source_location": "L1321",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1280",
+      "source": "src_openbb_client_rationale_1321",
       "target": "src_openbb_client_get_mda",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1280",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1280",
+      "target": "src_openbb_client_get_mda"
     },
     {
       "relation": "rationale_for",
@@ -10200,9 +10934,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1303",
+      "source_location": "L1344",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1303",
+      "source": "src_openbb_client_rationale_1344",
       "target": "src_openbb_client_get_logo",
       "confidence_score": 1.0
     },
@@ -10215,6 +10949,16 @@
       "source_location": "L384",
       "weight": 1.0,
       "source": "src_main_equity_logo",
+      "target": "src_openbb_client_get_logo"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1303",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1303",
       "target": "src_openbb_client_get_logo"
     },
     {
@@ -10332,9 +11076,9 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1367",
+      "source_location": "L1408",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1367",
+      "source": "src_openbb_client_rationale_1408",
       "target": "src_openbb_client_unknownfundcategory",
       "confidence_score": 1.0
     },
@@ -10346,6 +11090,16 @@
       "weight": 0.8,
       "confidence_score": 0.5,
       "source": "src_main_safejsonresponse",
+      "target": "src_openbb_client_unknownfundcategory"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1367",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1367",
       "target": "src_openbb_client_unknownfundcategory"
     },
     {
@@ -10403,11 +11157,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1378",
+      "source_location": "L1419",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1378",
+      "source": "src_openbb_client_rationale_1419",
       "target": "src_openbb_client_select_analizy_series",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1378",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1378",
+      "target": "src_openbb_client_select_analizy_series"
     },
     {
       "relation": "rationale_for",
@@ -10454,11 +11218,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1391",
+      "source_location": "L1432",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1391",
+      "source": "src_openbb_client_rationale_1432",
       "target": "src_openbb_client_analizy_currency",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1391",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1391",
+      "target": "src_openbb_client_analizy_currency"
     },
     {
       "relation": "rationale_for",
@@ -10494,11 +11268,21 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "openbb_client.py",
-      "source_location": "L1402",
+      "source_location": "L1443",
       "weight": 1.0,
-      "source": "src_openbb_client_rationale_1402",
+      "source": "src_openbb_client_rationale_1443",
       "target": "src_openbb_client_get_fund_category_history",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "openbb_client.py",
+      "source_location": "L1402",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_openbb_client_rationale_1402",
+      "target": "src_openbb_client_get_fund_category_history"
     },
     {
       "relation": "rationale_for",
@@ -11583,9 +12367,9 @@
       "source_file": "main.py",
       "source_location": "L105",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_105",
-      "target": "src_main_safejsonresponse",
-      "confidence_score": 1.0
+      "target": "src_main_safejsonresponse"
     },
     {
       "relation": "uses",
@@ -11695,9 +12479,9 @@
       "source_file": "main.py",
       "source_location": "L117",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_117",
-      "target": "src_main_run_migrations",
-      "confidence_score": 1.0
+      "target": "src_main_run_migrations"
     },
     {
       "relation": "rationale_for",
@@ -11745,9 +12529,9 @@
       "source_file": "main.py",
       "source_location": "L186",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_186",
-      "target": "src_main_mem",
-      "confidence_score": 1.0
+      "target": "src_main_mem"
     },
     {
       "relation": "rationale_for",
@@ -11775,9 +12559,9 @@
       "source_file": "main.py",
       "source_location": "L201",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_201",
-      "target": "src_main_health",
-      "confidence_score": 1.0
+      "target": "src_main_health"
     },
     {
       "relation": "rationale_for",
@@ -11805,9 +12589,9 @@
       "source_file": "main.py",
       "source_location": "L212",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_212",
-      "target": "src_main_ready",
-      "confidence_score": 1.0
+      "target": "src_main_ready"
     },
     {
       "relation": "rationale_for",
@@ -11967,9 +12751,9 @@
       "source_file": "main.py",
       "source_location": "L269",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_269",
-      "target": "src_main_safe_json_dumps",
-      "confidence_score": 1.0
+      "target": "src_main_safe_json_dumps"
     },
     {
       "relation": "rationale_for",
@@ -12629,9 +13413,9 @@
       "source_file": "main.py",
       "source_location": "L322",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_322",
-      "target": "src_main_symbol_key",
-      "confidence_score": 1.0
+      "target": "src_main_symbol_key"
     },
     {
       "relation": "rationale_for",
@@ -12703,9 +13487,9 @@
       "source_file": "main.py",
       "source_location": "L336",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_336",
-      "target": "src_main_query_key",
-      "confidence_score": 1.0
+      "target": "src_main_query_key"
     },
     {
       "relation": "rationale_for",
@@ -12755,9 +13539,9 @@
       "source_file": "main.py",
       "source_location": "L352",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_352",
-      "target": "src_main_fund_first_nav",
-      "confidence_score": 1.0
+      "target": "src_main_fund_first_nav"
     },
     {
       "relation": "rationale_for",
@@ -12785,9 +13569,9 @@
       "source_file": "main.py",
       "source_location": "L702",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_702",
-      "target": "src_main_corp_bond_catalogue",
-      "confidence_score": 1.0
+      "target": "src_main_corp_bond_catalogue"
     },
     {
       "relation": "rationale_for",
@@ -12815,9 +13599,9 @@
       "source_file": "main.py",
       "source_location": "L751",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_751",
-      "target": "src_main_fund_category_history",
-      "confidence_score": 1.0
+      "target": "src_main_fund_category_history"
     },
     {
       "relation": "rationale_for",
@@ -12845,9 +13629,9 @@
       "source_file": "main.py",
       "source_location": "L800",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_800",
-      "target": "src_main_fund_catalogue",
-      "confidence_score": 1.0
+      "target": "src_main_fund_catalogue"
     },
     {
       "relation": "calls",
@@ -12886,9 +13670,9 @@
       "source_file": "main.py",
       "source_location": "L836",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_main_rationale_836",
-      "target": "src_main_fund_search",
-      "confidence_score": 1.0
+      "target": "src_main_fund_search"
     },
     {
       "relation": "calls",
@@ -15218,5 +16002,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ccf4adda7d69b230238cefb36d0a8c14267408a4"
+  "built_at_commit": "cd643bf8cc0d8d8cc031f2f298a9df9e090b128b"
 }
