@@ -52,7 +52,12 @@ def _remember_pays_dividend(ticker: str, pays: bool) -> None:
             _pays_dividend.pop(stale, None)
     _pays_dividend[ticker] = pays
 
-PROVIDER_BLOCK_HOURS = 24.0
+# #40 — was 24.0: a single transient 429 blacked out the only split provider
+# for a full day, and because the daily split-sync cron (06:00 UTC) always
+# landed inside the window started by the previous day's noon 429, one
+# rate-limit event kept re-blocking forever. The block is backoff, not a
+# blackout: 2 h, after which the next sweep either succeeds or re-blocks.
+PROVIDER_BLOCK_HOURS = 2.0
 _provider_blocked_until: dict[str, datetime] = {}
 
 _RATE_LIMIT_PATTERNS = ("402", "rate limit", "too many requests", "premium", "quota")
@@ -73,9 +78,13 @@ def _is_invalid_ticker(err: str) -> bool:
     return any(p in err.lower() for p in _INVALID_TICKER_PATTERNS)
 
 
-def _block_provider(provider: str) -> None:
+def _block_provider(provider: str, reason: str = "") -> None:
     until = datetime.now(timezone.utc) + timedelta(hours=PROVIDER_BLOCK_HOURS)
-    logger.warning("Provider %s rate-limited — blocking until %s", provider, until.isoformat())
+    # #40 — the block used to log nothing about *why*, so the split outage had
+    # to be reconstructed from Redis after the fact. The trigger goes on the
+    # line now (bounded: provider errors can be long).
+    detail = f": {reason[:200]}" if reason else ""
+    logger.warning("Provider %s rate-limited — blocking until %s%s", provider, until.isoformat(), detail)
     _provider_blocked_until[provider] = until
 
 
@@ -101,7 +110,7 @@ def _classify(provider_error: Exception, provider: str, subject: str) -> _Action
     """
     err = str(provider_error)
     if _is_rate_limited(err):
-        _block_provider(provider)
+        _block_provider(provider, err)
         return _Action.NEXT
     if _is_invalid_ticker(err):
         logger.warning("Invalid/delisted %s (provider %s)", subject, provider)
