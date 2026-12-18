@@ -39,6 +39,17 @@ def clear_caches():
     openbb_client._provider_blocked_until.clear()
 
 
+def test_rate_limit_block_is_backoff_not_a_daylong_blackout():
+    """#40 — the block was 24 h: the daily 06:00 split-sync cron always landed
+    inside the window started by the previous day's noon 429, so one transient
+    rate-limit event re-blocked the only split provider forever. The block is
+    backoff — it must stay well under a day."""
+    openbb_client._classify(Exception("429 too many requests"), "fmp", "AAPL")
+    until = openbb_client._provider_blocked_until["fmp"]
+    delta = until - datetime.now(timezone.utc)
+    assert timedelta(0) < delta <= timedelta(hours=4)
+
+
 def _metrics_df(dividend_yield: float) -> pd.DataFrame:
     return pd.DataFrame([{"dividend_yield": dividend_yield}])
 

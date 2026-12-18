@@ -210,6 +210,42 @@ def test_splits_keeps_provider_coverage_failure_distinct_from_empty(mock_fn, cli
     assert r.json() == {"status": "unsupported", "provider": "fmp", "events": []}
 
 
+@pytest.mark.parametrize("status", ["unavailable", "unsupported", "malformed"])
+def test_split_failure_status_is_cached_briefly_not_as_data(status, client):
+    """#40 — a failure status is not data. It used to be stored under the full
+    24 h TTL in the SHARED Redis, so one rate-limited pod poisoned splits
+    fleet-wide for a day — and because the daily 06:00 split-sync cron always
+    landed inside the next block window, it re-poisoned every day. The failure
+    entry must carry the short FAILURE_STATUS_TTL, and still engage, so a down
+    provider is not re-walked on every request."""
+    import src.main as m
+
+    with patch(
+        "src.main.get_historical_splits",
+        return_value={"status": status, "provider": "fmp", "events": []},
+    ) as mock_fn:
+        r = client.get("/equity/splits/SHORTLIVED")
+        assert r.status_code == 200
+        ttl = m._cache._client.ttl("equity_splits_v2:SHORTLIVED")
+        assert 0 < ttl <= m.FAILURE_STATUS_TTL, f"failure cached as data (ttl={ttl})"
+        client.get("/equity/splits/SHORTLIVED")
+        assert mock_fn.call_count == 1, "failure cache did not engage"
+
+
+@patch(
+    "src.main.get_historical_splits",
+    return_value={"status": "confirmed_empty", "provider": "fmp", "events": []},
+)
+def test_split_confirmed_answers_keep_the_data_ttl(mock_fn, client):
+    """The answer itself is data — a split history does not change, so it keeps
+    the full TTL as before."""
+    import src.main as m
+
+    client.get("/equity/splits/NVDA")
+    ttl = m._cache._client.ttl("equity_splits_v2:NVDA")
+    assert ttl > m.FAILURE_STATUS_TTL
+
+
 @patch("src.main.get_projections", return_value={"target_median": 250.0})
 def test_projections_returns_record(mock_fn, client):
     r = client.get("/equity/projections/AAPL")

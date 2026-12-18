@@ -77,6 +77,22 @@ from .openbb_client import (
 _NEGATIVE_SENTINEL = "__openst_null__"
 NEGATIVE_TTL = 6 * 3600
 
+# #40 — a provider *failure* status is not data. The split outage: one pod hit
+# an FMP rate-limit and blocked the provider for a full day, every cache-miss
+# it served returned `unavailable`, and `_cached_or_404` stored that in the
+# SHARED Redis under the full 24 h data TTL — the healthy pod served the same
+# poison, so one transient 429 blacked out splits fleet-wide. Because the
+# daily 06:00 split-sync cron always landed inside the block window started by
+# the previous day's noon 429, it re-poisoned every day. Failure statuses get
+# a short TTL instead: long enough to stop a request storm while the provider
+# is down, short enough to heal on the next sweep.
+FAILURE_STATUS_TTL = 10 * 60
+
+# The statuses `get_historical_splits` reports when the provider could not
+# answer. `confirmed` / `confirmed_empty` are the only answers worth the full
+# data TTL.
+_SPLIT_FAILURE_STATUSES = frozenset({"unavailable", "unsupported", "malformed"})
+
 # plan §37.4 — bound in-flight upstream fetches. Endpoints are sync (they run
 # in the threadpool) and a single provider walk can take 2-15 s; an unbounded
 # burst piles up dozens of long walks in the process and OOMs the pod
@@ -258,7 +274,12 @@ def _safe_json_dumps(value) -> str:
     return jsonio.dumps(value)
 
 
-def _cached_or_404(key: str, fetch, not_found_msg: str):
+def _cached_or_404(
+    key: str,
+    fetch,
+    not_found_msg: str,
+    failure_statuses: frozenset[str] | None = None,
+):
     cached = _cache.get(key)
     if cached is not None:
         if cached == _NEGATIVE_SENTINEL:
@@ -278,7 +299,16 @@ def _cached_or_404(key: str, fetch, not_found_msg: str):
         _cache.set(key, _NEGATIVE_SENTINEL, ttl=NEGATIVE_TTL)
         raise HTTPException(status_code=404, detail=not_found_msg)
 
-    _cache.set(key, _safe_json_dumps(value))
+    if (
+        failure_statuses is not None
+        and isinstance(value, dict)
+        and value.get("status") in failure_statuses
+    ):
+        # #40 — a failure status heals on FAILURE_STATUS_TTL, never on the
+        # full data TTL; see the constant above for the outage it prevents.
+        _cache.set(key, _safe_json_dumps(value), ttl=FAILURE_STATUS_TTL)
+    else:
+        _cache.set(key, _safe_json_dumps(value))
     return value
 
 
@@ -376,6 +406,7 @@ def equity_splits(ticker: str):
         _symbol_key("equity_splits_v2", ticker),
         lambda: get_historical_splits(ticker),
         f"No split data for {ticker}",
+        failure_statuses=_SPLIT_FAILURE_STATUSES,
     )
 
 
